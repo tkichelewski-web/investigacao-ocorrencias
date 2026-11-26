@@ -918,7 +918,7 @@ const PROD=(()=>{
  const SITE='https://tkichelewski-web.github.io/investigacao-ocorrencias/';
  const BUCKET='inv-arquivos';
  const COM_URL='https://script.google.com/macros/s/AKfycbxoBjqY-IXjUx04kD9BUSOUgBLpShui5_y3tvM_dpnzGKmQcr1KhDR4_rhKn3kWq-bzkQ/exec';
- const COM_CHAVE='SSMAD3C85069E026';
+ // leitura dos comunicados exige o login do portal (token da sessao)
  const PAPEIS={tecnico:'Técnico de Segurança',supervisor:'Supervisor de Segurança',admin:'Administrador SSMA'};
  const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'sistema-ip-auth'}});
  let eu=null;                       // {email,nome,papel,unidade}
@@ -1018,7 +1018,8 @@ const PROD=(()=>{
  async function lerComunicados(){
   try{
    const desde=addDays(today(),-90);
-   const r=await fetch(COM_URL+'?acao=comunicados&chave='+encodeURIComponent(COM_CHAVE)+'&desde='+desde);const j=await r.json();if(j.erro)throw new Error(j.erro);
+   const {data:{session:sess}}=await sb.auth.getSession();
+   const r=await fetch(COM_URL+'?acao=comunicados&token='+encodeURIComponent(sess?sess.access_token:'')+'&desde='+desde);const j=await r.json();if(j.erro)throw new Error(j.erro);
    COMUNICADOS=(j.comunicados||[]).map(c=>{const tipo=/incid/i.test(cc(c,['Tipo']))?'Incidente':'Acidente';
     return {id:String(cc(c,['Código'])),tipo,unidade:sigla(cc(c,['Unidade'])),setor:String(cc(c,['Setor','Supervisão'])||cc(c,['Gerência','Gerencia'])||''),
      local:[cc(c,['Item','Local / Frente','Local']),cc(c,['Complemento do local'])].filter(Boolean).join(' › '),data:String(cc(c,['Data'])).slice(0,10),
