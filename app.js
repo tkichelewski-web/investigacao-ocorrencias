@@ -92,7 +92,7 @@ function discMsg(txt){return hits(txt,CONFIG.disciplinar).length?`<span class="a
 /* ===================== CAMADA DE DADOS =====================
    No protótipo: localStorage. No sistema final: trocar estas funções
    por chamadas ao Supabase (tabelas investigacoes, historico, config). */
-const DBKEY='inv-ssma-v2';
+const DBKEY='inv-ssma-v3';
 let DB=null;
 const DBX={
   load(){try{DB=JSON.parse(localStorage.getItem(DBKEY))}catch(e){DB=null}
@@ -111,7 +111,7 @@ function novaInv(unidade){
     ocorrencia:{tipo:'Acidente',perda:['Pessoal'],classificacao:'',titulo:'',unidade:unidade||'JB',setor:'',local:'',data:'',hora:'',turno:'',descricao:'',comunicado:'',ocoSenior:'',
       evento:'',atividade:'',agente:'',potencial:{gravidade:'',probabilidade:'',dimensao:'',justificativa:''}},
     envolvido:{nome:'',matricula:'',idade:'',cargo:'',admissao:'',experiencia:'',empresa:'Usina Santa Adélia',tipoLesao:'',parteCorpo:'',cat:''},
-    responsavel:{nome:'',cargo:''},validacaoGerente:{nome:'',data:''},senior:'',
+    responsavel:{matricula:'',nome:'',cargo:''},validacaoGerente:{nome:'',data:''},senior:'',
     comite:[],fatos:[],fotos:[],arvore:{rootId:null,nodes:[],edges:[]},causas:{},acoes:[],custos:{total:'',pdf:'',obs:''},licoes:[''],ia:null};
 }
 function proximoId(u,data){
@@ -208,6 +208,85 @@ function seed(){
   e.envolvido={nome:'Paulo César Duarte',matricula:'60000010',idade:'52',cargo:'Motorista III',admissao:'2019-04-01',experiencia:'20 anos',empresa:'Usina Santa Adélia',tipoLesao:'Entorse',parteCorpo:'Pé'};
   e.historico=[H('Aprovada',`Supervisor de Segurança PB`,'28/10/2026 10:02'),H('Enviada para aprovação','Técnico de Segurança PB','24/10/2026 17:30'),H('Investigação criada','Técnico de Segurança PB','15/10/2026 14:00')];
   db.investigacoes.push(e);
+
+  /* 6 — soda cáustica / IBC (exemplo da etapa 3: entrevistas e rastreio dos fatos) */
+  let g=novaInv('JB');g.id='INV-JB-2627-045';g.criadoPor=USERS.tecnico.nome;g.criadoEm='2026-11-20';
+  Object.assign(g.ocorrencia,{classificacao:'ASA – Tratamento médico',titulo:'Respingo de soda cáustica 50% no transporte de IBC por empilhadeira',setor:'Almoxarifado Industrial',local:'Indústria › Trajeto Almoxarifado Industrial – Destilaria 1 (próximo ao pátio de cana picada)',data:'2026-11-20',hora:'10:40',turno:'A',
+    descricao:'O colaborador transportava com empilhadeira um IBC de 1.000 L de hidróxido de sódio 50% do Almoxarifado Industrial até a Destilaria 1. Durante o trajeto a bombona interna rompeu e respingos do produto atingiram o operador.',comunicado:'COM-2026-0470',
+    evento:'Contato com produto químico',atividade:'Armazém/empilhadeira',agente:'Produto químico',potencial:{gravidade:'4',probabilidade:'3',dimensao:'Pessoas',justificativa:'Soda 50% nos olhos ou no rosto sem descontaminação imediata pode causar cegueira ou queimadura grave.'}});
+  g.envolvido={nome:'Fulano (exemplo)',matricula:'',idade:'41',cargo:'Almoxarife II',admissao:'2015-08-03',experiencia:'16 anos em empilhadeira',empresa:'Usina Santa Adélia',tipoLesao:'Queimadura química',parteCorpo:'Tronco',cat:''};
+  g.comite=[{matricula:'',nome:'Coordenador de Materiais (exemplo)',cargo:'Coordenador Materiais',papel:'Coordenador da área'},{matricula:'',nome:'Supervisor de Suprimentos (exemplo)',cargo:'Supervisor Suprimentos',papel:'Supervisor/Líder da área'},{matricula:'',nome:'Técnico de Segurança JB',cargo:'Técnico Segurança do Trabalho',papel:'Técnico de Segurança'},{matricula:'',nome:'Técnica de Enfermagem (exemplo)',cargo:'Técnico Enfermagem do Trabalho',papel:'Representante CIPA'},{matricula:'',nome:'Supervisor de Meio Ambiente (exemplo)',cargo:'Supervisor Meio Ambiente',papel:'Outro'},{matricula:'',nome:'Fulano (exemplo)',cargo:'Almoxarife II',papel:'Envolvido/Acidentado'}];
+  g.responsavel={matricula:'',nome:'Coordenador de Materiais (exemplo)',cargo:'Coordenador Materiais'};
+  g.fatos=F([
+   ['O operador sofreu queimaduras químicas no tronco, pescoço, braço e testa.','Observação no local'],                                     //1
+   ['Respingos de soda cáustica 50% atingiram o operador durante o transporte do IBC por empilhadeira.','Entrevista – envolvido'],           //2
+   ['A bombona interna do IBC apresentou uma perfuração e vazou durante o trajeto.','Observação no local'],                                  //3
+   ['Ao ver o vazamento, o operador manobrou a empilhadeira com o IBC vazando para tentar não perder produto.','Entrevista – envolvido'],   //4
+   ['Não existe orientação escrita de como agir diante de vazamento durante a movimentação.','Documento (AST/IT/FOP/checklist)'],           //5
+   ['Os EPIs disponíveis eram capacete, óculos e luvas; não havia protetor facial nem vestimenta química.','Observação no local'],           //6
+   ['A FDS 045 não especifica luva nem vestimenta de proteção química.','Documento (AST/IT/FOP/checklist)'],                                //7
+   ['A bombona interna estava amarelada, ressecada e com rachaduras.','Registro fotográfico'],                                              //8
+   ['O IBC foi recebido em 04/11 sem inspeção de integridade e ficou 16 dias armazenado.','Entrevista – testemunha'],                       //9
+   ['O fornecedor não comprovou data de fabricação, vida útil, inspeções periódicas, homologação UN nem compatibilidade química.','Documento (AST/IT/FOP/checklist)'], //10
+   ['Não existe checklist de integridade de IBC no recebimento.','Entrevista – testemunha'],                                                //11
+   ['A AST.JB.IND06 não contempla carregamento, transporte e descarga de químicos por empilhadeira nem a consulta à FDS.','Documento (AST/IT/FOP/checklist)'], //12
+   ['Em 2026 o recebimento a granel por caminhão-tanque foi trocado pelo recebimento em IBC.','Entrevista – liderança'],                    //13
+   ['A troca para IBC foi feita sem GMUD.','Entrevista – liderança'],                                                                      //14
+   ['Segundo o fornecedor, por fotos, a perfuração pode ter sido causada pelos garfos da empilhadeira.','Documento (AST/IT/FOP/checklist)'],//15
+   ['O trecho próximo ao pátio de cana picada tem desníveis, ondulações e buracos.','Entrevista – envolvido'],                              //16
+   ['O operador não fez o checklist pré-operacional; considerou o feito por outro colega no início do turno.','Entrevista – envolvido'],    //17
+   ['O operador cobre o almoxarife titular; assumiu o transporte porque o titular estava em outra atividade.','Entrevista – envolvido'],    //18
+   ['O operador já havia feito cerca de cinco transportes de soda em IBC.','Entrevista – envolvido'],                                      //19
+   ['Após os respingos, o operador voltou dirigindo a empilhadeira e só lavou o corpo ao chegar ao almoxarifado.','Entrevista – envolvido'], //20
+   ['O almoxarifado não tem solução descontaminante nem chuveiro de emergência no trajeto.','Entrevista – testemunha'],                     //21
+   ['A empilhadeira é nova na frota, sem falhas relatadas e com a preventiva em dia.','Documento (AST/IT/FOP/checklist)'],                  //22
+   ['O operador tem treinamento em empilhadeira, NR-26 e PPRO.','Documento (AST/IT/FOP/checklist)']                                        //23
+  ]);
+  g.fatos[14].hipotese=true;
+  g.fatos[18].fora='Contexto (não é causa)';g.fatos[21].fora='Não contribuiu para o evento';g.fatos[22].fora='Contexto (não é causa)';
+  const E1=uid(),E2=uid(),E3=uid(),E4=uid();
+  g.entrevistas=[
+   {id:E1,papel:'Envolvido/acidentado',matricula:'',nome:'Fulano (exemplo)',cargo:'Almoxarife II',data:'2026-11-21',local:'Almoxarifado Industrial e trajeto',por:USERS.tecnico.nome,respostas:{
+    narr:'Me pediram para levar a soda para a Destilaria 1. Peguei o IBC com a empilhadeira e fui pelo lado do pátio de cana picada. Perto do Hilo vi que estava pingando, parei e vi um furo na bombona. Manobrei para tentar segurar o produto e respingou em mim. Comecei a voltar dirigindo, mas ardia muito; parei a empilhadeira e fui a pé até o almoxarifado, onde lavei na torneira.',
+    ind_norm:'Trabalho no almoxarifado da automotiva. Cubro o almoxarifado industrial nas férias, folgas e quando tem muito serviço.',
+    ind_dif:'O titular estava em outra atividade e eu assumi o transporte da soda.',ind_porq:'A Destilaria pediu e não tinha mais ninguém disponível.',
+    tar_norm:'Pego o IBC com a empilhadeira, levo até a Destilaria 1 e descarrego. Já fiz umas cinco vezes.',
+    tar_dif:'Não fiz o checklist da empilhadeira; considerei o que o colega fez no começo do turno.',tar_porq:'Achei que já estava feito.',
+    mat_norm:'Os IBCs chegam do fornecedor e ficam no almoxarifado até pedirem.',
+    mat_dif:'Esse IBC estava amarelado e meio ressecado por dentro, mas não achei que fosse problema.',
+    meio_norm:'Vou sempre pelo lado do pátio de cana picada.',meio_dif:'Nesse trecho tem buraco e ondulação; a carga balança bastante.',
+    depois:'Voltei dirigindo um pedaço, parei e fui a pé. Só lavei quando cheguei no almoxarifado, na torneira.',
+    docs:'Conversar com o titular do almoxarifado e com o recebimento.'}},
+   {id:E2,papel:'Quem faz a tarefa normalmente',matricula:'',nome:'Almoxarife titular (exemplo)',cargo:'Almoxarife II',data:'2026-11-21',local:'Almoxarifado Industrial',por:USERS.tecnico.nome,respostas:{
+    narr:'Eu estava separando material quando ele chegou a pé, com a pele ardendo. Mandei lavar na torneira.',
+    tar_norm:'Levo devagar, com o IBC bem apoiado na base, e evito o trecho esburacado quando dá.',
+    tar_dif:'Não vi como ele posicionou os garfos.',
+    mat_dif:'Já chegou IBC usado com a bombona amarelada; ninguém confere isso no recebimento.',
+    meio_dif:'O trecho perto do pátio piorou com as chuvas.',
+    depois:'No almoxarifado não tem Diphoterine nem chuveiro; o mais perto é o da Destilaria.'}},
+   {id:E3,papel:'Liderança da área',matricula:'',nome:'Coordenador de Materiais (exemplo)',cargo:'Coordenador Materiais',data:'2026-11-24',local:'Sala da coordenação',por:USERS.tecnico.nome,respostas:{
+    tar_norm:'Até 2025 a soda vinha em caminhão-tanque e descarregava direto no tanque da Destilaria.',
+    tar_dif:'Em 2026 passou a vir em IBC e a gente começou a levar com empilhadeira.',
+    tar_porq:'Foi uma mudança de fornecimento. Não abrimos GMUD e a AST não foi revisada.'}},
+   {id:E4,papel:'Compras/recebimento/fornecedor',matricula:'',nome:'Recebimento de materiais (exemplo)',cargo:'Auxiliar de Almoxarifado',data:'2026-11-24',local:'Doca de recebimento',por:USERS.tecnico.nome,respostas:{
+    mat_norm:'Confiro nota, quantidade e lacre.',
+    mat_dif:'Não existe checklist de integridade do IBC. Esse chegou em 04/11 e foi direto para o estoque.',
+    docs:'Pedimos ao fornecedor certificado UN, data de fabricação e inspeções: até agora não mandaram.'}}];
+  [[2,E1,'narr'],[4,E1,'depois'],[16,E1,'meio_dif'],[17,E1,'tar_dif'],[18,E1,'ind_dif'],[19,E1,'tar_norm'],[20,E1,'depois'],[21,E2,'depois'],[13,E3,'tar_dif'],[14,E3,'tar_porq'],[9,E4,'mat_dif'],[11,E4,'mat_dif'],[10,E4,'docs']].forEach(([i,e,b])=>g.fatos[i-1].origem={ent:e,bloco:b});
+  g.fatos[12].fora='Contexto (não é causa)';
+  N=mkTree(g,[1,2,3,4,6,8,15,9,11,10,5,12,14,7],[[2,1],[3,2],[4,2],[6,2],[8,3],[15,3],[9,8],[11,9],[10,8],[5,4],[12,5],[14,12],[7,6]],[11,10,12,14,7],
+    {11:['FT5 – Padrões de trabalho inadequados','04.1 – Controle de padrões e procedimentos'],10:['FT6 – Deficiência nas aquisições','03.5 – Ger. de riscos em aquisições'],12:['FT5 – Padrões de trabalho inadequados','03.2 – Ger. de riscos – segurança do trabalho'],14:['FT1 – Liderança inadequada','03.2 – Ger. de riscos – segurança do trabalho'],7:['FT4 – Ferramentas e equipamentos inadequados','04.3 – EPIs e EPCs']});
+  g.acoes=[ACAO('Homologar fornecedor de IBCs, exigindo comprovação de fabricação, vida útil, inspeções, histórico de uso e compatibilidade química.',[N[10]],3,'Suprimentos','2027-03-30','Em andamento'),
+    ACAO('Levantar os IBCs existentes na unidade e comprovar fabricação, inspeções e condições de uso.',[N[11]],3,'Supervisor Suprimentos','2026-12-15','Em andamento'),
+    ACAO('Elaborar AST específica para carregamento, movimentação e descarga de químicos por empilhadeira.',[N[12]],3,'Supervisor Suprimentos','2026-12-15','Em andamento'),
+    ACAO('Formalizar a mudança via GMUD: riscos, procedimentos, infraestrutura, capacitação e emergência química.',[N[14]],3,'Supervisor Suprimentos','2027-03-30','Em andamento'),
+    ACAO('Capacitar os envolvidos na AST, inspeção de recipientes, EPIs e resposta a emergência química.',[],3,'Coordenador Materiais','2026-12-30','Em andamento'),
+    ACAO('Realizar DSSMA com o almoxarifado e a Destilaria sobre o acidente e as lições aprendidas.',[],3,'Coordenador Materiais','2026-12-10','Não iniciada','dssma'),
+    ACAO('Realizar ação de abrangência para as demais áreas e unidades.',[],3,'Técnico de Segurança JB','2027-03-30','Em andamento','abrangencia'),
+    ACAO('Verificar a eficácia das ações implementadas.',[],3,'Supervisor de Segurança JB','2027-04-30','Não iniciada','eficacia')];
+  g.licoes=['Mudança de fornecimento muda o risco da tarefa: toda mudança passa por GMUD antes de começar.','Recipiente de químico só é aceito e movimentado com integridade comprovada.'];
+  g.historico=[H('Investigação criada a partir do comunicado COM-2026-0470',USERS.tecnico.nome,'20/11/2026 14:10')];
+  db.investigacoes.unshift(g);
   return db;
 }
 
@@ -225,7 +304,7 @@ const raizes=()=>S.arvore.nodes.filter(n=>n.raiz);
 const folhas=()=>S.arvore.nodes.filter(n=>ants(n.id).length===0);
 function causaLabel(id){const i=raizes().findIndex(n=>n.id===id);return i<0?'?':'C'+(i+1)}
 function potencialDe(inv){const p=inv.ocorrencia.potencial||{};const g=+p.gravidade,pr=+p.probabilidade;if(!g||!pr)return null;const v=g*pr;const nivel=CONFIG.matriz.nivel(v);return {g,p:pr,v,nivel,cls:nivel==='Baixo'?'b':nivel==='Médio'?'m':'a',gt:CONFIG.matriz.grav[g-1].t,pt:CONFIG.matriz.prob[pr-1].t}}
-function normInv(inv){if(!inv.ocorrencia.ocoSenior)inv.ocorrencia.ocoSenior=(typeof SENIOR_VINCULO!=='undefined'&&SENIOR_VINCULO[inv.id])||'';inv.responsavel=inv.responsavel||{nome:'',cargo:''};inv.validacaoGerente=inv.validacaoGerente||{nome:'',data:''};inv.senior=inv.senior||'';inv.envolvido.cat=inv.envolvido.cat||'';inv.acoes.forEach(a=>{a.ef=a.ef||{como:'',evidencia:'',resultado:''};if(a.ef.resultado==='Não eficaz')a.ef.resultado='Ineficaz'})}
+function normInv(inv){if(!inv.ocorrencia.ocoSenior)inv.ocorrencia.ocoSenior=(typeof SENIOR_VINCULO!=='undefined'&&SENIOR_VINCULO[inv.id])||'';inv.responsavel=inv.responsavel||{matricula:'',nome:'',cargo:''};if(inv.responsavel.matricula===undefined)inv.responsavel.matricula='';inv.validacaoGerente=inv.validacaoGerente||{nome:'',data:''};inv.senior=inv.senior||'';inv.envolvido.cat=inv.envolvido.cat||'';inv.acoes.forEach(a=>{a.ef=a.ef||{como:'',evidencia:'',resultado:''};if(a.ef.resultado==='Não eficaz')a.ef.resultado='Ineficaz'})}
 const nomeTokens=inv=>{const STOP=['de','da','do','dos','das','e','exemplo'];return (inv.envolvido?.nome||'').toLowerCase().split(/\s+/).filter(t=>t.length>3&&!STOP.includes(t))};
 const analiseObrigatoria=inv=>{const o=inv.ocorrencia;return o.tipo==='Acidente'||o.classificacao==='Incidente – Alto potencial'};
 function syncClass(inv){normInv(inv);const o=inv.ocorrencia;if(o.tipo!=='Incidente')return;const P=potencialDe(inv);o.classificacao=P?`Incidente – ${P.nivel} potencial`:''}
@@ -576,10 +655,12 @@ function rMatriz(){const o=S.ocorrencia,pt=o.potencial,M=CONFIG.matriz,Pp=potenc
 /* ---- Etapa 2 ---- */
 function rEnvolvido(){const v=S.envolvido,o=S.ocorrencia;const req=CONFIG.comiteMinimo(o.classificacao);const tem=S.comite.map(c=>c.papel);
  return stripSenior(1)+`<div class="section"><header><h3>Responsável pela análise</h3><span class="hint">NP 7.2: ${esc(((CONFIG.np[o.classificacao]||{}).resp||'Supervisor/Líder da área').replace('Supervisor/Líder da área','Supervisor de área').replace('Gerente da área','Gerente de área'))}${analiseObrigatoria(S)?` · prazo de ${DB.config.prazos[o.classificacao]||'—'} dias`:''}</span></header><div class="body form">
-   <div class="f c6"><label class="l" for="rNom">Nome${analiseObrigatoria(S)?'<span class="req">*</span>':''}</label><input type="text" id="rNom" data-bind="responsavel.nome" value="${esc(S.responsavel.nome)}"></div>
-   <div class="f c6"><label class="l" for="rCar">Cargo</label><input type="text" id="rCar" data-bind="responsavel.cargo" value="${esc(S.responsavel.cargo)}"></div></div></div>
+   <div class="f c3"><label class="l" for="rMat">Matrícula</label><input type="text" id="rMat" inputmode="numeric" data-bind="responsavel.matricula" data-mat="responsavel" value="${esc(S.responsavel.matricula||'')}" placeholder="Digite e tecle Tab"></div>
+   <div class="f c5"><label class="l" for="rNom">Nome${analiseObrigatoria(S)?'<span class="req">*</span>':''}</label><input type="text" id="rNom" data-bind="responsavel.nome" value="${esc(S.responsavel.nome)}"></div>
+   <div class="f c4"><label class="l" for="rCar">Cargo</label><input type="text" id="rCar" data-bind="responsavel.cargo" value="${esc(S.responsavel.cargo)}"></div>
+   <div class="f c12 small muted">Digite a matrícula: nome e cargo vêm do ATIVOS. Para terceiros, preencha à mão.</div></div></div>
  <div class="section"><header><h3>${o.tipo==='Acidente'?'Acidentado':'Envolvido'}</h3><span class="hint">O nome fica só no sistema: o relatório não identifica o acidentado (NP 4.2)</span></header><div class="body form">
-   <div class="f c3"><label class="l" for="eMat">Matrícula</label><div style="display:flex;gap:6px"><input type="text" id="eMat" data-bind="envolvido.matricula" value="${esc(v.matricula)}"><button class="btn edit-only" data-act="ativos">Buscar</button></div></div>
+   <div class="f c3"><label class="l" for="eMat">Matrícula</label><div style="display:flex;gap:6px"><input type="text" id="eMat" inputmode="numeric" data-bind="envolvido.matricula" data-mat="envolvido" value="${esc(v.matricula)}"><button class="btn edit-only" data-act="ativos">Buscar</button></div></div>
    <div class="f c5"><label class="l" for="eNom">Nome<span class="req">*</span></label><input type="text" id="eNom" data-bind="envolvido.nome" value="${esc(v.nome)}"></div>
    <div class="f c4"><label class="l" for="eEmp">Empresa</label><input type="text" id="eEmp" data-bind="envolvido.empresa" value="${esc(v.empresa)}"></div>
    <div class="f c4"><label class="l" for="eCar">Cargo<span class="req">*</span></label><input type="text" id="eCar" data-bind="envolvido.cargo" value="${esc(v.cargo)}"></div>
@@ -593,8 +674,8 @@ function rEnvolvido(){const v=S.envolvido,o=S.ocorrencia;const req=CONFIG.comite
  </div></div>
  <div class="section"><header><h3>Comitê de análise</h3><span class="hint">Mínimo para ${esc(o.classificacao||'esta classificação')}: ${req.map(p=>`<span class="tag ${tem.includes(p)?'o':'e'}">${esc(p)}</span>`).join(' ')}</span></header>
   <div class="body flush"><div class="scroll"><table class="edit" style="min-width:720px"><thead><tr><th style="width:120px">Matrícula</th><th>Nome</th><th>Cargo</th><th style="width:220px">Papel no comitê</th><th style="width:36px"></th></tr></thead><tbody>
-  ${S.comite.map((c,i)=>`<tr><td><input class="inp" data-bind="comite.${i}.matricula" value="${esc(c.matricula)}" aria-label="Matrícula"></td><td><input class="inp" data-bind="comite.${i}.nome" value="${esc(c.nome)}" aria-label="Nome"></td><td><input class="inp" data-bind="comite.${i}.cargo" value="${esc(c.cargo)}" aria-label="Cargo"></td><td><select class="inp" data-bind="comite.${i}.papel" data-re="1" aria-label="Papel">${opts(CONFIG.papeis,c.papel)}</select></td><td><button class="x edit-only" data-del="comite.${i}" title="Remover">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum membro.</td></tr>'}
-  </tbody></table></div><div class="addrow edit-only"><button class="btn sm" data-act="addComite">Adicionar membro</button><button class="btn sm" data-act="envNoComite">Incluir o envolvido</button></div></div></div>`}
+  ${S.comite.map((c,i)=>`<tr><td><input class="inp" inputmode="numeric" data-bind="comite.${i}.matricula" data-mat="comite.${i}" value="${esc(c.matricula)}" aria-label="Matrícula" placeholder="Matrícula"></td><td><input class="inp" data-bind="comite.${i}.nome" value="${esc(c.nome)}" aria-label="Nome"></td><td><input class="inp" data-bind="comite.${i}.cargo" value="${esc(c.cargo)}" aria-label="Cargo"></td><td><select class="inp" data-bind="comite.${i}.papel" data-re="1" aria-label="Papel">${opts(CONFIG.papeis,c.papel)}</select></td><td><button class="x edit-only" data-del="comite.${i}" title="Remover">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum membro.</td></tr>'}
+  </tbody></table></div><div class="addrow edit-only"><span class="small muted" style="margin-right:auto">Digite a matrícula de cada membro: nome e cargo vêm do ATIVOS.</span><button class="btn sm" data-act="addComite">Adicionar membro</button><button class="btn sm" data-act="envNoComite">Incluir o envolvido</button></div></div></div>`}
 
 /* ---- Etapa 3 ---- */
 function rFatos(){const usados=new Set(S.arvore.nodes.map(n=>n.fatoId));
@@ -798,6 +879,21 @@ function criarInv(comId){const c=COMUNICADOS.find(x=>x.id===comId);const u=c?c.u
 function modalMotivo(titulo,label,acao){modal(`<header>${titulo}</header><div class="body"><div class="f"><label class="l" for="mMot">${label}<span class="req">*</span></label><textarea class="inp" id="mMot" rows="4"></textarea></div></div><footer><button class="btn" data-close="1">Cancelar</button><button class="btn primary" data-mot="${acao}">Confirmar</button></footer>`);setTimeout(()=>$('#mMot')?.focus(),30)}
 function modalPdf(){modal(`<header>Anexar relatório assinado pelo comitê</header><div class="body"><p class="small muted" style="margin-top:0">Anexe o PDF com as assinaturas do comitê. Ao anexar, a investigação é concluída. No sistema final o arquivo é guardado no SharePoint/Storage.</p><div class="f"><label class="l" for="mPdf">Arquivo PDF<span class="req">*</span></label><input type="file" id="mPdf" accept="application/pdf"></div></div><footer><button class="btn" data-close="1">Cancelar</button><button class="btn primary" data-act="confirmaPdf">Anexar e concluir</button></footer>`)}
 
+/* ===================== MATRÍCULA → NOME E CARGO (ATIVOS) ===================== */
+const ATIVOS_DEMO={'20023179':['Luis Fernando Gil Reales','Almoxarife II','2015-08-03',41],'20029814':['Etony Eduardo da Silva Santos','Técnico Segurança do Trabalho Pl'],'20013726':['Danilo Aparecido Nicolini Pereira','Coordenador Materiais'],'10002784':['Thiago Sacramento Santos','Supervisor Suprimentos'],'60013439':['Weslei Brito Barroquela','Supervisor Meio Ambiente']};
+async function buscarAtivo(mat){mat=String(mat||'').replace(/\D/g,'');if(!mat)return null;
+ if(window.MODO_PROD&&typeof PROD!=='undefined'&&PROD.buscarAtivo)return PROD.buscarAtivo(mat);
+ const d=ATIVOS_DEMO[mat];return d?{matricula:mat,nome:d[0],cargo:d[1],admissao:d[2]||null,idade:d[3]??null}:null}
+async function preencherMat(path,mat){
+ const m=String(mat||'').replace(/\D/g,'');if(m.length<5){if(m)toast('Matrícula incompleta.',true);return}
+ const alvo=path.split('.').reduce((o,k)=>o&&o[k],S);if(!alvo)return;
+ let r=null;try{r=await buscarAtivo(m)}catch(x){toast('Não consegui consultar o ATIVOS agora: '+x.message,true);return}
+ if(!r){toast(`Matrícula ${m} não encontrada no ATIVOS. Se for terceiro, preencha nome e cargo à mão.`,true);return}
+ alvo.matricula=m;alvo.nome=r.nome;alvo.cargo=r.cargo;
+ if(path==='envolvido'){if(!alvo.empresa)alvo.empresa='USA';if(r.admissao)alvo.admissao=r.admissao;if(r.idade!=null&&r.idade!=='')alvo.idade=String(r.idade)}
+ DBX.save();const y=window.scrollY;render();window.scrollTo(0,y);toast(`${r.nome} · ${r.cargo}`);
+}
+
 /* ===================== EVENTOS ===================== */
 function podeEditarCampo(el){return P.editar(S)||((el.dataset.follow||el.closest('[data-subst]'))&&P.acompanharAcoes(S))}
 function refreshSoft(){if(VIEW!=='inv')return;const tmp=document.createElement('div');tmp.innerHTML=pInv();
@@ -825,6 +921,7 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.raiz&&P.editar(S)){const n=nodeById(el.dataset.raiz);n.raiz=el.checked;if(el.checked&&!S.causas[n.id])S.causas[n.id]={tipo:'',elemento:''};DBX.save();render();return}
  if(el.dataset.causa&&(P.editar(S)||(el.closest('[data-subst]')&&P.acompanharAcoes(S)))){const [i,id]=el.dataset.causa.split('|');const c=S.acoes[+i].causas;el.checked?c.push(id):c.splice(c.indexOf(id),1);DBX.save();refreshSoft();return}
  if(el.id==='fotoIn'&&P.editar(S)){addFotos(el.files);return}
+ if(el.dataset.mat&&podeEditarCampo(el)){preencherMat(el.dataset.mat,el.value);return}
  if(el.dataset.bind&&podeEditarCampo(el)){if(el.dataset.re){const y=window.scrollY;syncClass(S);DBX.save();render();window.scrollTo(0,y)}else refreshSoft()}
 });
 document.addEventListener('click',async e=>{
@@ -879,7 +976,7 @@ async function actInv(a,t,ed){
  if(a==='comunicado'){toast('No sistema final abre a lista de comunicados para vincular.')}
  if(a==='prob4'){S.ocorrencia.potencial.probabilidade='4';syncClass(S);DBX.save();render();toast('Probabilidade 4 (Provável) aplicada. Revise a gravidade e a justificativa.')}
  if(a==='aplicarACA'){S.ocorrencia.classificacao='ACA – Com afastamento';hist(S,'Classificação alterada de ASA para ACA (afastamento registrado no Sênior)');DBX.save();render();toast('Classificação alterada para ACA.');return}
- if(a==='ativos'){toast('No sistema final, nome, cargo, idade e admissão vêm da planilha ATIVOS.')}
+ if(a==='ativos'){preencherMat('envolvido',S.envolvido.matricula)}
  if(a==='addComite'){S.comite.push({matricula:'',nome:'',cargo:'',papel:''});DBX.save();render()}
  if(a==='envNoComite'){const v=S.envolvido;if(!S.comite.some(c=>c.papel==='Envolvido/Acidentado'))S.comite.push({matricula:v.matricula,nome:v.nome,cargo:v.cargo,papel:'Envolvido/Acidentado'});DBX.save();render()}
  if(a==='addFato'){S.fatos.push({id:uid(),texto:'',fonte:''});DBX.save();render();const tx=document.querySelectorAll('table.edit textarea');tx[tx.length-1]?.focus()}
@@ -1057,7 +1154,8 @@ const PROD=(()=>{
  }
  const _r=route;route=function(){_r();if(S&&VIEW==='inv')carregarFotos(S)};
  window.removeEventListener('hashchange',_r);window.addEventListener('hashchange',route);
- return {iniciar,anexarPdf,abrirPdf,subirFoto,sincronizarIP,sair:async()=>{await sb.auth.signOut();location.href=PORTAL}};
+ async function buscarAtivo(mat){const {data,error}=await sb.from('ativos').select('matricula,nome,cargo,gerencia,unidade,situacao,admissao,idade').eq('matricula',mat).maybeSingle();if(error)throw error;return data?{...data,nome:nomeBonito(data.nome)}:null}
+ return {iniciar,anexarPdf,abrirPdf,subirFoto,sincronizarIP,buscarAtivo,sair:async()=>{await sb.auth.signOut();location.href=PORTAL}};
 })();
 function ipInfo(inv){const ip=inv.ip;
  if(ip&&ip.ok)return `<div class="strip o"><div><b>Enviado ao IP</b> em ${esc(ip.em)} · comitê ${ip.conforme?'conforme':'<b>não conforme</b>'} (tela Investigação de Acidentes).</div></div>`;
