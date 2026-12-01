@@ -24,7 +24,7 @@ const CONFIG = {
   turnos: ['A','B','C','ADM'],
   fontes: ['Entrevista – envolvido','Entrevista – testemunha','Entrevista – liderança','Observação no local','Documento (AST/IT/FOP/checklist)','Registro fotográfico','Sistema/telemetria','A confirmar'],
   tipoCausa: ['FP1 – Falta de habilidade','FP2 – Falta de conhecimento','FP3 – Capacidade física inadequada','FP4 – Condição psicológica','FP5 – Motivação inadequada','FT1 – Liderança inadequada','FT2 – Engenharia inadequada','FT3 – Agentes externos','FT4 – Ferramentas e equipamentos inadequados','FT5 – Padrões de trabalho inadequados','FT6 – Deficiência nas aquisições','FT7 – Manutenção deficiente','FT8 – Uso e descarte'],
-  elementos: ['01.1 – Papel da liderança nos aspectos de SSMA','01.2 – Papel do profissional de SSMA','02.1 – Desdobramento da política de SSMA','02.2 – Promoção e avaliação de desempenho em SSMA','02.3 – Comitês de SSMA','02.4 – Requisitos legais e voluntários','03.1 – Ger. de riscos – higiene e saúde','03.2 – Ger. de riscos – segurança do trabalho','03.3 – Ger. de riscos – segurança de processo','03.4 – Ger. de riscos – meio ambiente','03.5 – Ger. de riscos em aquisições','04.1 – Controle de padrões e procedimentos','04.2 – Medições, coleta e análise de amostras','04.3 – EPIs e EPCs','04.6 – Trabalho em serviços energizados','04.9 – Controle de acesso e circulação','04.10 – Uso de veículos automotivos','04.11 – Ferramentas manuais e equipamentos portáteis','04.12 – Permissão de trabalho','04.13 – Trabalho a quente','04.14 – Bloqueio de energias','04.20 – Trabalho em altura','04.21 – Espaço confinado','04.22 – Movimentação de cargas','04.23 – Proteção contra quedas no mesmo nível','05.1 – Informação de produto','05.2 – Informação de processo','05.3 – Informação de equipamentos e instalações','06.1 – Motivação em SSMA','06.2 – Desenvolvimento comportamental','06.4 – Disciplina operacional','06.5 – Cultura em SSMA','07.1 – Qualificação','07.2 – Habilitação'],
+  elementos: ["1.1 – Política de SSMA", "1.2 – Papel dos líderes e colaboradores com SSMA", "1.3 – Regras que Salvam Vidas", "1.4 – Comitês e reuniões de SSMA", "1.5 – Acompanhamento e avaliação das metas e objetivos de SSMA", "2 – Gestão de requisitos legais, normativos e voluntários", "3.1 – Análise de riscos de processos, tarefas, aspectos e impactos ambientais", "4.1 – Padrões e procedimentos de SSMA", "4.2 – EPI e EPC", "4.3 – Permissão de trabalho", "4.4 – Trabalho de escavação, perfuração e demolição", "4.5 – Trabalhos em espaços confinados", "4.6 – Serviços em sistemas elétricos e em proximidades", "4.7 – Serviços a quente", "4.8 – Trabalho em altura", "4.9 – Segurança veicular", "4.10 – Serviços de hidrojato", "4.11 – Serviços de movimentação de carga", "4.12 – Bloqueio de energias perigosas", "4.13 – Abertura de linhas e equipamentos", "4.14 – Ferramentas e equipamentos manuais industriais e de manutenção", "4.15 – Acesso e circulação de veículos e pessoas em área industrial", "4.16 – Higiene e saúde ocupacional", "4.17 – Resíduos", "4.18 – Efluentes", "4.19 – Prevenção de incêndios nas propriedades agrícolas", "4.20 – Emissões atmosféricas", "4.21 – Uso da água", "4.22 – Consumo de energia", "4.23 – Emissões de gases de efeito estufa (GEE)", "4.24 – Gestão e conservação da biodiversidade", "4.25 – Uso e ocupação do solo", "4.26 – Análise e remediação ambiental", "4.27 – Pegada hídrica", "4.28 – Pegada energética", "4.29 – Mudanças climáticas", "4.30 – Ciclo de vida (ACV)", "4.31 – Programa preventivo de absenteísmo", "4.32 – Programa de qualidade de vida", "4.33 – Ergonomia e riscos ocupacionais em novos projetos", "4.34 – Riscos psicossociais", "4.35 – Máquinas e equipamentos agrícolas", "4.36 – Regras gerais de saúde e segurança para atividades agrícolas", "4.37 – Ferramentas agrícolas", "4.38 – Padrões de SSMA para atividades agrícolas", "4.39 – Irrigação e fertirrigação", "4.40 – Segurança de barragens", "5.2 – Aquisição de produtos químicos, insumos e defensivos agrícolas", "5.3 – Gestão, uso e controle de produtos químicos e defensivos agrícolas", "6.1 – Gestão e controle de treinamentos", "6.2 – Qualificação de instrutores de treinamentos de SSMA", "6.3 – Integração e ambientação de novos colaboradores", "7.1 – Desenvolvimento comportamental", "7.2 – Motivação e reconhecimento em SSMA", "7.3 – Diálogo diário de SSMA", "8.1 – Seleção, aprovação e contratação de serviços", "8.2 – Formalização e gestão do contrato", "8.3 – Avaliação e reconhecimento de desempenho de contratos", "8.4 – Integração para prestadores de serviços", "8.5 – Gestão da cadeia de fornecedores", "9.1 – Comunicação e relacionamento com partes interessadas", "10.1 – Gestão de mudanças (instalações, processos e procedimentos)", "10.2 – Engenharia e projetos", "10.3 – Comissionamento, pré-partida e aprovação", "10.4 – Desativação, desmontagem e destinação", "10.5 – Gestão de mudanças de pessoas", "11.1 – Criticidade de sistemas e inspeções em equipamentos NR-13", "11.2 – Planejamento, programação e controle de manutenção", "11.3 – Gestão de materiais e especificação técnica", "11.4 – Paradas de manutenção e entressafra", "11.5 – Integridade das barreiras de segurança de processos", "11.6 – Segurança baseada em confiabilidade humana", "12.1 – Comunicação e classificação de desvios, incidentes e acidentes", "12.2 – Análise e tratamento de incidentes e acidentes", "13.1 – Cenários e simulados de emergência", "13.2 – Plano de atendimento à emergência (PAE)", "13.3 – Gestão do PAME", "13.4 – Equipamentos de combate a emergências", "14.1 – Auditoria e resultados de SSMA", "14.2 – Inspeções de SSMA e organização física", "14.3 – Indicadores ambientais", "14.4 – Monitoramentos ocupacionais, exames e análises"], // Manual VIDAS 2025
   niveis: ['1 – Eliminação','2 – Substituição','3 – Engenharia','4 – Administrativo (procedimento, sinalização, treinamento)','5 – EPI'],
   status: ['Não iniciada','Em andamento','Concluída','Concluída e eficaz','Cancelada'],
   eventos: ["Queda do mesmo nível","Queda de altura/de veículo","Torção ao pisar/descer","Esforço excessivo/movimento","Bater contra objeto/estrutura","Atingido por objeto/peça","Prensamento","Corte/perfuração","Golpe de ferramenta","Projeção de partícula/corpo estranho","Contato com fluido/superfície quente","Contato com chama/fogo","Contato com produto químico","Choque/arco elétrico","Picada/ataque de animal","Colisão de veículo/máquina","Tombamento de veículo/máquina","Atropelamento","Perda de controle/saída de pista","Falha mecânica de veículo (roda/eixo/engate/freio)","Contato com rede elétrica","Movimentação/queda de carga transportada","Incêndio","Rompimento/vazamento","Quebra/falha de equipamento ou estrutura","Acidente de trajeto","Ergonômico/postura","Outro"],
@@ -418,7 +418,6 @@ function validar(inv){
   const v=inv.envolvido;
   if(o.perda.includes('Pessoal')){if(!v.nome)E(1,'Informe o envolvido.');if(!v.cargo)E(1,'Informe o cargo do envolvido.');if(o.tipo==='Acidente'&&!v.tipoLesao)E(1,'Informe o tipo de lesão.');if(o.tipo==='Acidente'&&!v.parteCorpo)E(1,'Informe a parte do corpo.')}
   if(analiseObrigatoria(inv)&&!inv.responsavel?.nome)E(1,`Informe o responsável pela análise (NP 7.2: ${(CONFIG.np[o.classificacao]||{}).resp||'Supervisor da área'}).`);
-  const nm=nomeTokens(inv);if(nm.length){const txt=[o.titulo,o.descricao,...inv.fatos.map(f=>f.texto),...inv.licoes].join(' ').toLowerCase();const hit=nm.filter(t=>new RegExp('\\b'+t+'\\b').test(txt));if(hit.length)A(0,`O nome do envolvido (“${hit.join(' ')}”) aparece no texto. O NP 4.2 proíbe identificar o acidentado no relatório.`)}
   const req=CONFIG.comiteMinimo(o.classificacao);const tem=inv.comite.map(c=>c.papel);
   req.forEach(p=>{if(!tem.includes(p))E(1,`Comitê sem “${p}”${p==='Representante CIPA'?' (NP 7.3.2: obrigatório em toda análise)':''}.`)});
   inv.comite.forEach((c,i)=>{if(!c.nome||!c.papel)E(1,`Membro ${i+1} do comitê sem nome ou papel.`)});
@@ -432,8 +431,7 @@ function validar(inv){
     T.nodes.forEach(n=>{const t=nodeText(n);if(catMsg(t))A(3,`Nó “${t.slice(0,40)}” parece categoria.`);else if(hits(t,CONFIG.juizo).length)A(3,`Nó “${t.slice(0,40)}” parece julgamento.`)});
     if(!raizes().length)E(3,'Nenhuma causa raiz marcada.');
   }
-  raizes().forEach(n=>{const c=inv.causas[n.id]||{};if(!c.tipo)E(4,`${causaLabel(n.id)}: classifique o tipo de causa (FP/FT).`);if(!c.elemento)A(4,`${causaLabel(n.id)}: indique o elemento do sistema de SSMA.`)});
-  if(raizes().length&&raizes().every(n=>(inv.causas[n.id]?.tipo||'').startsWith('FP')))A(4,'Todas as causas são fatores pessoais. Verifique causas de sistema e gestão.');
+  raizes().forEach(n=>{const c=inv.causas[n.id]||{};if(!c.elemento)A(4,`${causaLabel(n.id)}: indique o elemento do sistema de SSMA (Manual VIDAS).`);else if(!CONFIG.elementos.includes(c.elemento))A(4,`${causaLabel(n.id)}: o elemento “${c.elemento}” não é do Manual VIDAS 2025; escolha de novo.`)});
   raizes().forEach(n=>{if(!inv.acoes.some(a=>a.causas.includes(n.id)))E(5,`${causaLabel(n.id)} não tem ação vinculada.`)});
   ['dssma','abrangencia','eficacia'].forEach(p=>{if(!inv.acoes.some(a=>a.padrao===p))E(5,`Falta a ação obrigatória de ${({dssma:'DSSMA',abrangencia:'abrangência',eficacia:'verificação de eficácia'})[p]}.`)});
   inv.acoes.forEach((a,i)=>{const n=`Ação ${i+1}`;if(!a.texto.trim())E(5,`${n} sem descrição.`);if(!a.responsavel.trim())E(5,`${n} sem responsável.`);if(!a.prazo)E(5,`${n} sem prazo.`);else if(o.data&&a.prazo<o.data)E(5,`${n} com prazo anterior à ocorrência.`);if(hits(a.texto,CONFIG.disciplinar).length)A(5,`${n} é medida disciplinar.`);
@@ -675,7 +673,7 @@ function rEnvolvido(){const v=S.envolvido,o=S.ocorrencia;const req=CONFIG.comite
    <div class="f c5"><label class="l" for="rNom">Nome${analiseObrigatoria(S)?'<span class="req">*</span>':''}</label><input type="text" id="rNom" data-bind="responsavel.nome" value="${esc(S.responsavel.nome)}"></div>
    <div class="f c4"><label class="l" for="rCar">Cargo</label><input type="text" id="rCar" data-bind="responsavel.cargo" value="${esc(S.responsavel.cargo)}"></div>
    <div class="f c12 small muted">Digite a matrícula: nome e cargo vêm do ATIVOS. Para terceiros, preencha à mão.</div></div></div>
- <div class="section"><header><h3>${o.tipo==='Acidente'?'Acidentado':'Envolvido'}</h3><span class="hint">O nome fica só no sistema: o relatório não identifica o acidentado (NP 4.2)</span></header><div class="body form">
+ <div class="section"><header><h3>${o.tipo==='Acidente'?'Acidentado':'Envolvido'}</h3><span class="hint">O nome entra no relatório interno (diretoria) e sai da versão para uso externo</span></header><div class="body form">
    <div class="f c3"><label class="l" for="eMat">Matrícula</label><div style="display:flex;gap:6px"><input type="text" id="eMat" inputmode="numeric" data-bind="envolvido.matricula" data-mat="envolvido" value="${esc(v.matricula)}"><button class="btn edit-only" data-act="ativos">Buscar</button></div></div>
    <div class="f c5"><label class="l" for="eNom">Nome<span class="req">*</span></label><input type="text" id="eNom" data-bind="envolvido.nome" value="${esc(v.nome)}"></div>
    <div class="f c4"><label class="l" for="eEmp">Empresa</label><input type="text" id="eEmp" data-bind="envolvido.empresa" value="${esc(v.empresa)}"></div>
@@ -700,7 +698,7 @@ function rFatos(){const usados=new Set(S.arvore.nodes.map(n=>n.fatoId));
   ${S.fatos.map((f,i)=>`<tr><td class="num">F${i+1}</td><td><textarea class="inp" rows="1" data-bind="fatos.${i}.texto" aria-label="Fato F${i+1}">${esc(f.texto)}</textarea><div class="w" id="w-fatos.${i}.texto">${juizoMsg(f.texto)}</div></td>
    <td><select class="inp" data-bind="fatos.${i}.fonte" aria-label="Fonte">${opts(CONFIG.fontes,f.fonte)}</select></td><td style="padding-top:12px">${usados.has(f.id)?'<span class="tag g">Sim</span>':'<span class="muted small">Não</span>'}</td><td><button class="x edit-only" data-delfato="${i}" title="Remover">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum fato.</td></tr>'}
   </tbody></table></div><div class="addrow edit-only"><button class="btn sm" data-act="addFato">Adicionar fato</button><button class="btn sm" data-act="colar">Colar lista de fatos</button></div><div id="colarBox"></div>${iaBox('fatos')}</div></div>
- <div class="section"><header><h3>Registros fotográficos (${S.fotos.length})</h3><span class="hint">Entram no relatório · não use imagens que permitam reconhecer o acidentado (NP 4.2)</span></header><div class="body">
+ <div class="section"><header><h3>Registros fotográficos (${S.fotos.length})</h3><span class="hint">Entram no relatório · para uso externo, evite imagens que identifiquem o acidentado</span></header><div class="body">
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">${S.fotos.map((p,i)=>`<div style="border:1px solid var(--line);border-radius:var(--r)"><img src="${p.src}" alt="" style="width:100%;height:130px;object-fit:cover;display:block"><div style="display:flex;gap:4px;padding:6px"><input class="inp" placeholder="Legenda" data-bind="fotos.${i}.legenda" value="${esc(p.legenda)}" aria-label="Legenda"><button class="x edit-only" data-del="fotos.${i}">✕</button></div></div>`).join('')}</div>
   <label class="btn sm edit-only" style="margin-top:10px">Adicionar fotos<input type="file" accept="image/*" multiple id="fotoIn" style="display:none"></label></div></div>`}
 
@@ -751,9 +749,9 @@ async function treePNG(){const svg=treeSVG(true);if(!svg)return null;const m=/wi
 
 /* ---- Etapa 5 ---- */
 function rCausas(){const R=raizes();const pend=folhas().filter(n=>!n.raiz&&n.id!==S.arvore.rootId);
- return `<div class="section"><header><h3>Causas raízes (${R.length})</h3><span class="hint">Fatos marcados como causa raiz na árvore · classificação do formulário de levantamento de fatos</span></header>
-  <div class="body flush"><div class="scroll"><table class="edit" style="min-width:820px"><thead><tr><th style="width:50px"></th><th>Causa raiz</th><th style="width:260px">Tipo de causa<span class="req">*</span></th><th style="width:300px">Elemento do sistema de SSMA</th></tr></thead><tbody>
-  ${R.map(n=>{const c=S.causas[n.id]||(S.causas[n.id]={tipo:'',elemento:''});return `<tr><td class="num">${causaLabel(n.id)}</td><td style="padding-top:12px">${esc(nodeText(n))}</td><td><select class="inp" data-bind="causas.${n.id}.tipo" aria-label="Tipo de causa">${opts(CONFIG.tipoCausa,c.tipo)}</select></td><td><select class="inp" data-bind="causas.${n.id}.elemento" aria-label="Elemento">${opts(CONFIG.elementos,c.elemento)}</select></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Nenhuma causa raiz marcada na árvore.</td></tr>'}
+ return `<div class="section"><header><h3>Causas raízes (${R.length})</h3><span class="hint">Fatos marcados como causa raiz na árvore · elemento conforme o Manual VIDAS 2025</span></header>
+  <div class="body flush"><div class="scroll"><table class="edit" style="min-width:820px"><thead><tr><th style="width:50px"></th><th>Causa raiz</th><th style="width:420px">Elemento do sistema de SSMA (Manual VIDAS)</th></tr></thead><tbody>
+  ${R.map(n=>{const c=S.causas[n.id]||(S.causas[n.id]={tipo:'',elemento:''});return `<tr><td class="num">${causaLabel(n.id)}</td><td style="padding-top:12px">${esc(nodeText(n))}</td><td><select class="inp" data-bind="causas.${n.id}.elemento" aria-label="Elemento">${opts(CONFIG.elementos.includes(c.elemento)||!c.elemento?CONFIG.elementos:[c.elemento,...CONFIG.elementos],c.elemento)}</select></td></tr>`}).join('')||'<tr><td colspan="3" class="empty">Nenhuma causa raiz marcada na árvore.</td></tr>'}
   </tbody></table></div></div></div>
   ${pend.length?`<div class="section"><header><h3>Fatos de origem sem decisão</h3><span class="hint">Estão na ponta da árvore: ou são causa raiz, ou falta perguntar “o que foi preciso?”</span></header><div class="body"><ul style="margin:0;padding-left:18px">${pend.map(n=>`<li>${esc(nodeText(n))}</li>`).join('')}</ul></div></div>`:''}`}
 
@@ -804,8 +802,8 @@ function rRevisao(){const V=validar(S);const err=nErros(V);const al=V.slice(0,7)
   <div class="f c4"><span class="lbl2">Aprovado pelo SSMA</span><div class="ro">${(S.historico.find(h=>h.acao==='Aprovada')||{}).quem||'<span class="muted" style="font-weight:400">Pendente</span>'}</div></div>
   <div class="f c4"><label class="l" for="rvSen">Registro no Sênior (nº)</label><input type="text" id="rvSen" data-follow="1" data-bind="senior" value="${esc(S.senior)}"></div></div></div>
  <div class="section"><header><h3>Relatório e assinatura do comitê</h3></header><div class="body">
-  <p style="margin-top:0">O relatório sai sempre no mesmo modelo: capa, comitê com campo de assinatura, envolvido e ocorrência, matriz de riscos, fatos, fotos, árvore, causas raízes, custos e lições, plano de ação.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="${P.editar(S)?'pptRasc':'ppt'}" data-keep="1">${P.editar(S)?'Gerar rascunho do relatório':'Gerar relatório'}</button><button class="btn" data-act="json" data-keep="1">Exportar investigação (.json)</button></div>
+  <p style="margin-top:0">O relatório interno (diretoria) leva o nome do acidentado; a <b>versão para uso externo</b> sai sem nome e sem matrícula, com o nome trocado por “o colaborador” nos textos. O relatório sai sempre no mesmo modelo: capa, comitê com campo de assinatura, envolvido e ocorrência, matriz de riscos, fatos, fotos, árvore, causas raízes, custos e lições, plano de ação.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="${P.editar(S)?'pptRasc':'ppt'}" data-keep="1">${P.editar(S)?'Gerar rascunho do relatório':'Gerar relatório'}</button><button class="btn" data-act="${P.editar(S)?'pptRascExt':'pptExt'}" data-keep="1" title="Sem o nome e a matrícula do acidentado">Versão para uso externo (sem nome)</button><button class="btn" data-act="json" data-keep="1">Exportar investigação (.json)</button></div>
   ${S.pdf?`<div class="strip o" style="margin:12px 0 0"><div><b>PDF assinado anexado:</b> ${esc(S.pdf.nome)} · ${esc(S.pdf.data)} · ${esc(S.pdf.por)}${S.pdf.path?' · <button class="link" data-act="abrirPdf">Abrir PDF</button>':''}</div></div>`:S.status==='assinatura'?`<div class="strip" style="margin:12px 0 0"><div><b>Aguardando o PDF assinado pelo comitê.</b> Use “Anexar PDF assinado” no topo da página.</div></div>`:''}
  </div></div>
  ${iaBox('geral')}`}
@@ -831,7 +829,11 @@ let dl=null;
 async function baixar(nome,blob){
  if(dl){try{await dl.save({filename:nome,data:blob});return true}catch(e){if(/declin|cancel/i.test(e?.code+' '+e?.message))return false;toast('Não foi possível salvar o arquivo.',true);return false}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return true}
-async function gerarPPT(rascunho){
+async function gerarPPT(rascunho,externo){const S0=S;if(externo)S=semNome(S0);try{return await gerarPPT_(rascunho,externo)}finally{S=S0}}
+function semNome(inv){const c=JSON.parse(JSON.stringify(inv));const nome=(inv.envolvido.nome||'').trim();if(!nome)return c;const toks=nomeTokens(inv);
+ const tira=t=>{if(!t)return t;let r=String(t).split(nome).join('o colaborador');toks.forEach(k=>{r=r.replace(new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'o colaborador')});return r.replace(/(o colaborador)( o colaborador)+/gi,'o colaborador')};
+ const o=c.ocorrencia;o.titulo=tira(o.titulo);o.descricao=tira(o.descricao);c.fatos.forEach(f=>f.texto=tira(f.texto));c.licoes=c.licoes.map(tira);c.acoes.forEach(a=>{a.texto=tira(a.texto)});(c.fotos||[]).forEach(f=>f.legenda=tira(f.legenda));c.envolvido.nome='';c.envolvido.matricula='';c.comite=c.comite.filter(x=>x.matricula!==inv.envolvido.matricula||!inv.envolvido.matricula).map(x=>x.papel==='Envolvido/Acidentado'?{...x,nome:'',matricula:''}:x);c._externo=true;return c}
+async function gerarPPT_(rascunho,externo){
  if(typeof PptxGenJS==='undefined'){toast('A biblioteca do PowerPoint não carregou.',true);return}
  const p=new PptxGenJS();p.layout='LAYOUT_WIDE';p.author='SSMA – Usina Santa Adélia';p.title=S.id;
  const G='07583C',LG='B3DD64',AM='FDB952',RD='DF4636',TX='1E2924',MU='5B6862',FF='Open Sans',GR='F2F4F3';
@@ -845,10 +847,10 @@ async function gerarPPT(rascunho){
  s.addTable([[cell('Nº',{bold:true,color:MU}),cell(S.id,{bold:true}),cell('Classificação',{bold:true,color:MU}),cell(o.classificacao)],[cell('Unidade',{bold:true,color:MU}),cell(o.unidade),cell('Data e hora',{bold:true,color:MU}),cell(`${brDate(o.data)} ${o.hora}`)],[cell('Setor',{bold:true,color:MU}),cell(o.setor),cell('Local',{bold:true,color:MU}),cell(o.local)]],{x:0.9,y:5.15,w:11.5,colW:[1.4,4.4,1.6,4.1],rowH:0.4,border:B});
  if(draft)s.addText('RASCUNHO',{x:9.4,y:0.5,w:3.3,h:0.5,fontFace:FF,fontSize:14,bold:true,color:RD,align:'right'});
  s=base(`Comitê de análise do ${tit.toLowerCase()}`);
- s.addTable([[hd('Matrícula'),hd('Nome'),hd('Cargo'),hd('Papel no comitê'),hd('Assinatura')],...S.comite.map(c=>c.papel==='Envolvido/Acidentado'?[cell('—'),cell('Envolvido na ocorrência',{italic:true}),cell(c.cargo),cell(c.papel),cell('')]:[cell(c.matricula),cell(c.nome),cell(c.cargo),cell(c.papel),cell('')])],{x:0.45,y:1.05,w:12.43,colW:[1.3,3.1,2.8,2.6,2.63],rowH:0.55,border:B});
+ s.addTable([[hd('Matrícula'),hd('Nome'),hd('Cargo'),hd('Papel no comitê'),hd('Assinatura')],...S.comite.map(c=>c.papel==='Envolvido/Acidentado'&&externo?[cell('—'),cell('Envolvido na ocorrência',{italic:true}),cell(c.cargo),cell(c.papel),cell('')]:[cell(c.matricula),cell(c.nome),cell(c.cargo),cell(c.papel),cell('')])],{x:0.45,y:1.05,w:12.43,colW:[1.3,3.1,2.8,2.6,2.63],rowH:0.55,border:B});
  s=base('Dados da ocorrência e do envolvido');
  const kv=r=>r.map(([k,x])=>[cell(k,{bold:true,color:G,fill:{color:'EAF2EE'}}),cell(x)]);const pt=potencialDe(S);
- s.addTable(kv([['Responsável pela análise',[S.responsavel.nome,S.responsavel.cargo].filter(Boolean).join(' · ')],['Envolvido','Não identificado (NP 4.2)'],['Idade',v.idade?v.idade+' anos':''],['Cargo',v.cargo],['Admissão',brDate(v.admissao)],['Tempo de empresa',tempoEntre(v.admissao,o.data)],['Experiência na atividade',v.experiencia],['Lesão / parte do corpo',[v.tipoLesao,v.parteCorpo].filter(Boolean).join(' · ')]]),{x:0.45,y:1.05,w:5.9,colW:[2.2,3.7],rowH:0.42,border:B});
+ s.addTable(kv([['Responsável pela análise',[S.responsavel.nome,S.responsavel.cargo].filter(Boolean).join(' · ')],['Envolvido',externo?'Não identificado (uso externo)':[v.nome,v.matricula?'matr. '+v.matricula:''].filter(Boolean).join(' · ')],['Idade',v.idade?v.idade+' anos':''],['Cargo',v.cargo],['Admissão',brDate(v.admissao)],['Tempo de empresa',tempoEntre(v.admissao,o.data)],['Experiência na atividade',v.experiencia],['Lesão / parte do corpo',[v.tipoLesao,v.parteCorpo].filter(Boolean).join(' · ')]]),{x:0.45,y:1.05,w:5.9,colW:[2.2,3.7],rowH:0.42,border:B});
  s.addTable(kv([['Classificação',o.classificacao],['Tipo de perda',o.perda.join(', ')],['Data / hora',`${brDate(o.data)} ${o.hora}`],['Turno',o.turno],['Setor',o.setor],['Local',o.local],['Evento',`${o.evento} · ${o.atividade}`],['Potencial',pt?`${pt.v} – ${pt.nivel}`:''],['Custo',S.custos.total?'R$ '+S.custos.total:'']]),{x:6.75,y:1.05,w:6.13,colW:[1.8,4.33],rowH:0.42,border:B});
  if(pt){const M=CONFIG.matriz;s=base('Matriz de riscos – potencial da ocorrência');const cw=0.78,ch=0.7,x0=2.15,y0=1.05;const col={Baixo:'EEF6E2',Médio:'FFF5E3',Alto:'FCEBE9'},cols={Baixo:LG,Médio:AM,Alto:RD};
   for(let r=1;r<=5;r++){const pr=6-r;s.addText(`${M.prob[pr-1].t} (${pr})`,{x:0.45,y:y0+(r-1)*ch,w:1.62,h:ch-0.05,fontFace:FF,fontSize:10,bold:true,color:MU,fill:{color:GR},align:'center',valign:'middle'});
@@ -862,12 +864,12 @@ async function gerarPPT(rascunho){
  for(let i=0;i<S.fotos.length;i+=2){s=base('Registros fotográficos');S.fotos.slice(i,i+2).forEach((ph,j)=>{const bw=5.9,bh=4.9,r=Math.min(bw/ph.w,bh/ph.h),w=ph.w*r,h=ph.h*r,x0=0.45+j*6.5;s.addImage({data:ph.src,x:x0+(bw-w)/2,y:1.05+(bh-h)/2,w,h});s.addText(ph.legenda||'',{x:x0,y:6.05,w:bw,h:0.6,fontFace:FF,fontSize:12,color:TX,align:'center'})})}
  const png=await treePNG();s=base('Análise da causa raiz – árvore de causas');s.addText('O que foi preciso? Foi necessário? Foi suficiente?',{x:0.45,y:0.85,w:9,h:0.35,fontFace:FF,fontSize:12,italic:true,color:MU});
  if(png){const bw=12.43,bh=5.65;const r=Math.min(bw/(png.w/96),bh/(png.h/96),1.4);const w=png.w/96*r,h=png.h/96*r;s.addImage({data:png.data,x:0.45+(bw-w)/2,y:1.25+(bh-h)/2,w,h})}
- s=base('Causas raízes');s.addTable([[hd(''),hd('Causa raiz'),hd('Tipo de causa'),hd('Elemento do sistema de SSMA')],...raizes().map(n=>[cell(causaLabel(n.id),{bold:true,color:'7A4B00',fill:{color:'FFF5E3'},align:'center'}),cell(nodeText(n),{fontSize:12}),cell(S.causas[n.id]?.tipo||''),cell(S.causas[n.id]?.elemento||'')])],{x:0.45,y:1.05,w:12.43,colW:[0.7,5.9,2.7,3.13],rowH:0.6,border:B});
+ s=base('Causas raízes');s.addTable([[hd(''),hd('Causa raiz'),hd('Elemento do sistema de SSMA (Manual VIDAS)')],...raizes().map(n=>[cell(causaLabel(n.id),{bold:true,color:'7A4B00',fill:{color:'FFF5E3'},align:'center'}),cell(nodeText(n),{fontSize:12}),cell(S.causas[n.id]?.elemento||'')])],{x:0.45,y:1.05,w:12.43,colW:[0.7,7.4,4.33],rowH:0.6,border:B});
  s=base('Custos e lições aprendidas');s.addTable([[cell('Custo total',{bold:true,color:MU})],[cell(S.custos.total?'R$ '+S.custos.total:'—',{fontSize:26,bold:true,color:G})],[cell(S.custos.obs||'Calculado na Calculadora de Custo de Incidentes/Acidentes',{fontSize:9,color:MU})]],{x:0.45,y:1.1,w:4,border:B,fill:{color:'F7F8F8'}});
  s.addText(S.licoes.filter(l=>l.trim()).map(l=>({text:l,options:{bullet:true,paraSpaceAfter:10}})),{x:4.9,y:1.1,w:7.98,h:5.6,fontFace:FF,fontSize:15,color:TX,valign:'top'});
  const pa=7;for(let i=0;i<Math.max(1,S.acoes.length);i+=pa){s=base('Plano de ação'+(S.acoes.length>pa?` (${Math.floor(i/pa)+1}/${Math.ceil(S.acoes.length/pa)})`:''));
   s.addTable([[hd('Ação'),hd('Causa'),hd('Nível'),hd('Responsável'),hd('Prazo'),hd('Status')],...S.acoes.slice(i,i+pa).map(a=>[cell(a.texto,{fontSize:10}),cell(a.padrao?'Todas':a.causas.map(causaLabel).join(', '),{align:'center'}),cell((a.nivel||'').split(' (')[0],{fontSize:9}),cell(a.responsavel,{fontSize:10}),cell(brDate(a.prazo),{align:'center'}),cell(a.status,{fontSize:10,bold:true})])],{x:0.45,y:1.0,w:12.43,colW:[5.4,0.9,1.7,1.9,1.1,1.43],rowH:0.6,border:B})}
- const blob=await p.write({outputType:'blob'});if(await baixar(`${S.id} - ${draft?'RASCUNHO - ':''}Relatório de investigação.pptx`,blob))toast('Relatório gerado.');
+ const blob=await p.write({outputType:'blob'});if(await baixar(`${S.id} - ${draft?'RASCUNHO - ':''}Relatório de investigação${externo?' - USO EXTERNO':''}.pptx`,blob))toast('Relatório gerado.');
 }
 
 /* ===================== MODAIS ===================== */
@@ -984,7 +986,7 @@ async function actInv(a,t,ed){
  if(a==='reabrir'&&P.reabrir(S))modalMotivo('Reabrir investigação','Motivo da reabertura','reabrir');
  if(a==='anexar'&&P.anexarPdf(S))modalPdf();
  if(a==='confirmaPdf'){const f=$('#mPdf').files[0];if(!f){toast('Escolha o arquivo PDF.',true);return}if(window.MODO_PROD){t.disabled=true;t.textContent='Enviando...';await PROD.anexarPdf(f);return}S.pdf={nome:f.name,data:brDate(today()),por:USERS[perfil()].nome};S.status='concluida';S.concluidaEm=today();hist(S,'Concluída com o PDF assinado anexado',f.name);DBX.save();fecharModal();render();toast('Investigação concluída.')}
- if(a==='ppt'||a==='pptRasc'){t.disabled=true;try{await gerarPPT(a==='pptRasc')}catch(x){console.error(x);toast('Erro ao gerar o relatório.',true)}t.disabled=false}
+ if(a==='ppt'||a==='pptRasc'||a==='pptExt'||a==='pptRascExt'){t.disabled=true;try{await gerarPPT(a==='pptRasc'||a==='pptRascExt',a==='pptExt'||a==='pptRascExt')}catch(x){console.error(x);toast('Erro ao gerar o relatório.',true)}t.disabled=false}
  if(a==='json'){await baixar(S.id+'.json',new Blob([JSON.stringify(S,null,1)],{type:'application/json'}))}
  if(a==='abrirPdf'){PROD.abrirPdf(S);return}
  if(a==='enviarIP'){t.disabled=true;await PROD.sincronizarIP(S,true);render();return}
@@ -1056,8 +1058,6 @@ function analisarFato(txt,f){const s=(txt||'').trim().toLowerCase();const out=[]
  if(v.length&&!c.length)out.push({k:'vago',t:'Está vago',m:`“${v[0].trim()}” em quê? Diga o quê, onde, quanto ou desde quando.`,q:'Como estava? Quanto? Desde quando? Quem viu?'});
  if(nw<4&&!c.length)out.push({k:'curto',t:'Curto demais',m:'Quem não estava lá precisa entender só lendo. Diga quem, o quê e onde.'});
  if(s.length>170||(s.match(/\.\s+\S/g)||[]).length>=1)out.push({k:'dois',t:'Mais de um fato',m:'Separe em linhas: um fato por linha facilita montar a árvore.'});
- const nomes=(typeof nomeTokens==='function'?nomeTokens(S||{}):[]).filter(t=>palavra(s,t));
- if(nomes.length)out.push({k:'nome',t:'Nome do envolvido',m:'Troque o nome por “o operador”, “o colaborador” (NP 4.2).'});
  return out}
 function analiseHTML(L,i){if(!L.length)return '';
  return `<div class="fq">${L.map(x=>`<div class="fq-i ${x.k}"><b>${x.t}.</b> ${esc(x.m)}${x.q?`<div style="margin-top:2px"><b>Pergunte:</b> ${esc(x.q)}</div>`:''}${x.hip&&i!==undefined&&P.editar(S)?` <button class="lnk" data-fhip="${i}">Marcar como hipótese</button>`:''}</div>`).join('')}</div>`}
@@ -1330,6 +1330,143 @@ validar=function(inv){ckSyncAll(inv);const V=validarCk0(inv);
  return V};
 
 if(typeof DB!=='undefined'&&DB&&DB.investigacoes)DB.investigacoes.forEach(i=>{if(i.checklist){const o=S;S=i;try{ckSyncAll(i)}finally{S=o}}});
+/* =====================================================================
+   ETAPA 4 · AJUDA PARA MONTAR A ÁRVORE (nível 1, sem IA)
+   - Cada fato ganha uma coluna sugerida pela origem (pergunta do
+     formulário) ou pelo texto: Evento final · Contato · Causas imediatas
+     · Causas básicas · Gestão (candidata a causa raiz).
+   - Quadro "Montar por colunas": clique no efeito, depois na causa.
+   - No painel do nó selecionado: sugestões de antecedentes da coluna
+     seguinte.
+   - Alertas: causa raiz que é ato da pessoa; fato de gestão sem decisão.
+   ===================================================================== */
+const COLS=[
+ {t:'Evento final',d:'A lesão ou o dano'},
+ {t:'Contato',d:'Como a energia atingiu a pessoa ou o equipamento'},
+ {t:'Causas imediatas',d:'O que a pessoa fez e como estavam o local e o equipamento'},
+ {t:'Causas básicas',d:'Por que aquilo existia: liderança, inspeção, recursos, manutenção'},
+ {t:'Gestão',d:'Falha do sistema: procedimento, AST, GMUD, padrão. Candidata a causa raiz'}];
+let bdSel=null,bdAberto=true,bdNovo=null;
+function colunaDe(f){if(!f)return 2;
+ if(f.col!==undefined&&f.col!==''&&f.col!==null)return +f.col;
+ const r=S.arvore.rootId&&nodeById(S.arvore.rootId);if(r&&r.fatoId===f.id)return 0;
+ const c=f.chk;if(c){const g=String(c.c).split('.')[0];
+  if(c.s==='cen'){if(g==='6')return 4;if(g==='4'||g==='2')return 1;return 2}
+  if(g==='14')return 4;if(g==='8'||g==='10')return 2;return 3}
+ const t=(f.texto||'').toLowerCase();
+ const doc=/(\bast\b|\bit\b|\bpop\b|\bfop\b|gmud|procedimento|instrução de trabalho|gestão de mudança|homologa|matriz de epi|padrão|padroniza)/.test(t);
+ const falta=/(não |sem |ausência|inexist|não contempla|não possui|não prevê|não estabelece|não especifica|não há|não existe|falha)/.test(t);
+ if(doc&&falta)return 4;
+ if(/(treinament|inspe[cç]|checklist|manuten[cç]|recurso|lideran|supervis|planejament|não identific|não foi identific|critério|verifica[cç])/.test(t)&&falta)return 3;
+ if(/(contato|atingi|resping|prens|resval|perfur|proje[cç]|torç|torc|bateu|choque|corte n|cortou)/.test(t))return 1;
+ return 2}
+const noDoFato=fid=>S.arvore.nodes.find(n=>n.fatoId===fid);
+function caminho(a,b){const seen=new Set();const st=[a];while(st.length){const x=st.pop();if(x===b)return true;if(seen.has(x))continue;seen.add(x);S.arvore.edges.filter(e=>e.from===x).forEach(e=>st.push(e.to))}return false}
+function garantirNo(fid){let n=noDoFato(fid);if(!n){n={id:uid(),fatoId:fid,raiz:false};S.arvore.nodes.push(n)}return n}
+function ligarCausa(efeitoFid,causaFid){
+ const T=S.arvore;if(efeitoFid===causaFid)return 'mesmo';
+ if(!T.rootId){const r=garantirNo(efeitoFid);T.rootId=r.id}
+ const ef=noDoFato(efeitoFid);if(!ef)return 'fora';
+ const ca=garantirNo(causaFid);
+ if(T.edges.some(e=>e.from===ca.id&&e.to===ef.id))return 'ja';
+ if(caminho(ef.id,ca.id)){return 'ciclo'}
+ T.edges.push({from:ca.id,to:ef.id});const f=fatoById(causaFid);if(f){f.fora='';f.motivo=''}return 'ok'}
+function criarEventoFinal(){const o=S.ocorrencia,v=S.envolvido;let t='';
+ if(o.tipo==='Acidente'&&(v.tipoLesao||v.parteCorpo))t=`${v.tipoLesao||'Lesão'}${v.parteCorpo&&v.parteCorpo!=='N/A'?' – '+v.parteCorpo:''}`;
+ else t=o.titulo||'Dano (descreva)';
+ const f={id:uid(),texto:t,fonte:'Observação no local',ent:'',fora:'',motivo:'',hipotese:false,col:0};S.fatos.push(f);const n=garantirNo(f.id);S.arvore.rootId=n.id;return f}
+
+(function(){const st=document.createElement('style');st.textContent=`
+.bd-help{display:flex;gap:18px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12.5px}
+.bd-help b{color:var(--brand-txt,var(--brand))}
+.bd{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;padding:12px 16px;overflow-x:auto}
+.bd-col{background:var(--subtle);border-radius:3px;padding:8px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.bd-col h5{margin:0 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.bd-col .d{font-size:11px;color:var(--muted);margin-bottom:4px;line-height:1.35}
+.bd-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:2px;padding:7px 8px;font-size:12px;line-height:1.35;cursor:pointer;text-align:left;font-family:inherit;color:inherit}
+.bd-card:hover{border-color:var(--line-strong)}
+.bd-card.na{border-left-color:var(--ok)}
+.bd-card.sel{outline:2px solid var(--brand);outline-offset:1px}
+.bd-card.alvo{box-shadow:0 0 0 2px var(--warn) inset}
+.bd-card .n{font-weight:700;color:var(--muted);margin-right:4px}
+.bd-card .tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bd-card .ft{display:flex;gap:6px;align-items:center;margin-top:5px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.bd-card .ft .ok{color:var(--ok);font-weight:700}.bd-card .ft .rz{color:var(--warn);font-weight:700}
+.bd-card select{font-size:11px;height:22px;padding:0 4px;max-width:120px}
+.bd-col .vazio{font-size:11px;color:var(--muted);font-style:italic}
+.sug{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.sug .it{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px;font-size:12px}
+.sug .it span{flex:1}.sug .it small{color:var(--muted)}
+`;document.head.appendChild(st)})();
+
+function quadroHTML(){const ed=P.editar(S);const usados=new Set(S.arvore.nodes.map(n=>n.fatoId));
+ const sel=bdSel&&fatoById(bdSel);const selNode=sel&&noDoFato(sel.id);
+ const grupos=[[],[],[],[],[]];S.fatos.forEach((f,i)=>{if(f.fora&&!usados.has(f.id))return;grupos[Math.max(0,Math.min(4,colunaDe(f)))].push({f,i})});
+ const card=({f,i})=>{const no=noDoFato(f.id);const c=colunaDe(f);const causas=no?S.arvore.edges.filter(e=>e.to===no.id).length:0;
+  const alvo=sel&&sel.id!==f.id&&c>colunaDe(sel);
+  return `<div class="bd-card ${no?'na':''} ${bdSel===f.id?'sel':''} ${alvo&&!no?'alvo':''}" data-bd="${f.id}" role="button" tabindex="0">
+   <div class="tx"><span class="n">F${i+1}</span>${esc(f.texto)}</div>
+   <div class="ft">${no?`<span class="ok">na árvore${causas?` · ${causas} causa${causas>1?'s':''}`:''}</span>`:''}${no&&no.raiz?'<span class="rz">causa raiz</span>':''}${f.hipotese?'<span class="rz">hipótese</span>':''}
+    ${ed?`<select data-bdcol="${f.id}" title="Mudar de coluna" aria-label="Coluna">${COLS.map((x,k)=>`<option value="${k}" ${k===c?'selected':''}>${x.t}</option>`).join('')}</select>`:''}</div></div>`};
+ const passo=!S.arvore.rootId?'<b>1.</b> Clique em <b>Criar evento final</b> (a lesão ou o dano).'
+  :!sel?'<b>Clique num fato que já está na árvore</b> (o efeito). Comece pelo evento final.'
+  :selNode?`<b>Agora clique no fato que foi preciso para “F${S.fatos.indexOf(sel)+1}” acontecer</b> (a causa), normalmente na coluna à esquerda. Depois pergunte: foi necessário? foi suficiente?`
+  :`“F${S.fatos.indexOf(sel)+1}” ainda não está na árvore. Primeiro selecione o efeito dele e depois clique nele.`;
+ const cols=[4,3,2,1,0].map(k=>`<div class="bd-col"><h5>${COLS[k].t}</h5><div class="d">${COLS[k].d}</div>
+  ${k===0&&!S.arvore.rootId&&ed?`<button class="btn sm primary" data-act="bdRaiz">Criar evento final</button>`:''}
+  ${grupos[k].map(card).join('')||'<span class="vazio">Nenhum fato.</span>'}
+  ${ed&&k>0?(bdNovo===k?`<div><textarea class="inp" id="bdNovoTx" rows="3" placeholder="${k===1?'Ex.: Contato do antebraço com a quina cortante da faquinha':'Escreva o fato'}"></textarea><div style="display:flex;gap:6px;margin-top:4px"><button class="btn sm primary" data-act="bdNovoOk" data-k="${k}">Adicionar</button><button class="btn sm ghost" data-act="bdNovoX">Cancelar</button></div></div>`:`<button class="lnk" style="font-size:12px;text-align:left" data-act="bdNovo" data-k="${k}">+ fato nesta coluna</button>`):''}</div>`).join('');
+ return `<div class="section" style="margin-top:14px" id="bdSec"><header><h3>Montar por colunas</h3><span class="hint">A ordem segue a árvore: da gestão (esquerda) até o evento final (direita)</span><span class="right"><button class="btn sm ghost" data-act="bdToggle">${bdAberto?'Recolher':'Abrir'}</button></span></header>
+  ${bdAberto?`<div class="bd-help"><span>${passo}</span>${sel?'<button class="lnk" data-act="bdLimpa">cancelar seleção</button>':''}</div><div class="bd">${cols}</div>`:''}</div>`}
+
+const rArvoreBd0=rArvore;
+rArvore=function(){const h=rArvoreBd0();const q=quadroHTML();const k=h.indexOf('<div class="section" style="margin-top:14px"><header><h3>Fatos fora da árvore');return k<0?h+q:h.slice(0,k)+q+h.slice(k)};
+
+/* sugestões no painel do nó selecionado */
+const panelHTML0=panelHTML;
+panelHTML=function(){let h=panelHTML0();const n=nodeById(sel);if(!n||!P.editar(S))return h;
+ const f=fatoById(n.fatoId);const c=colunaDe(f);const usados=new Set(S.arvore.nodes.map(x=>x.fatoId));
+ const L=S.fatos.map((x,i)=>({x,i})).filter(o=>!usados.has(o.x.id)&&!o.x.fora).map(o=>({...o,c:colunaDe(o.x)})).filter(o=>o.c>c).sort((a,b)=>(a.c-b.c)||(a.i-b.i)).slice(0,6);
+ if(!L.length)return h;
+ const bloco=`<div class="sug"><span class="lbl2">Sugestões do levantamento</span>${L.map(o=>`<div class="it"><span>F${o.i+1} – ${esc(o.x.texto.slice(0,110))}${o.x.texto.length>110?'…':''}<br><small>${COLS[o.c].t}</small></span><button class="btn sm" data-sug="${o.x.id}" title="Adicionar como antecedente">+ Causa</button></div>`).join('')}<div class="small muted">Só adicione se ele foi <b>necessário</b> para o fato selecionado acontecer.</div></div>`;
+ const k=h.indexOf('<span class="lbl2">Antecedentes');return k<0?h:h.slice(0,k)+bloco+h.slice(k)};
+
+function bdRender(){const y=window.scrollY;render();window.scrollTo(0,y)}
+document.addEventListener('click',e=>{if(!S||VIEW!=='inv')return;
+ const t=e.target.closest('[data-bd],[data-act="bdRaiz"],[data-act="bdToggle"],[data-act="bdLimpa"],[data-sug],[data-act="bdNovo"],[data-act="bdNovoOk"],[data-act="bdNovoX"]');if(!t)return;
+ if(e.target.closest('select'))return;
+ const a=t.dataset.act;
+ if(a==='bdToggle'){e.stopImmediatePropagation();bdAberto=!bdAberto;bdRender();return}
+ if(a==='bdLimpa'){e.stopImmediatePropagation();bdSel=null;bdRender();return}
+ if(!P.editar(S))return;
+ if(a==='bdNovo'){e.stopImmediatePropagation();bdNovo=+t.dataset.k;bdRender();const x=document.getElementById('bdNovoTx');if(x)x.focus();return}
+ if(a==='bdNovoX'){e.stopImmediatePropagation();bdNovo=null;bdRender();return}
+ if(a==='bdNovoOk'){e.stopImmediatePropagation();const tx=(document.getElementById('bdNovoTx')?.value||'').trim().replace(/\s+/g,' ');if(!tx){toast('Escreva o fato.',true);return}
+  const f={id:uid(),texto:tx,fonte:'A confirmar',ent:'',fora:'',motivo:'',hipotese:false,col:+t.dataset.k};S.fatos.push(f);bdNovo=null;DBX.save();bdRender();toast(`F${S.fatos.length} criado. Clique nele para ligar à árvore.`);return}
+ if(a==='bdRaiz'){e.stopImmediatePropagation();const f=criarEventoFinal();bdSel=f.id;DBX.save();bdRender();toast('Evento final criado. Ajuste o texto se precisar e clique na causa.');return}
+ if(t.dataset.sug){e.stopImmediatePropagation();const n=nodeById(sel);if(!n)return;const r=ligarCausa(n.fatoId,t.dataset.sug);
+  if(r==='ciclo'){toast('Essa ligação criaria um círculo na árvore.',true);return}DBX.save();bdRender();toast('Antecedente adicionado.');return}
+ const fid=t.dataset.bd;if(!fid)return;e.stopImmediatePropagation();
+ if(!bdSel||bdSel===fid){bdSel=bdSel===fid?null:fid;bdRender();return}
+ const efeito=fatoById(bdSel);
+ if(!noDoFato(efeito.id)&&S.arvore.rootId){bdSel=fid;bdRender();return}
+ if(!S.arvore.rootId&&colunaDe(efeito)!==0){toast('Comece pelo evento final (a lesão ou o dano).',true);return}
+ const r=ligarCausa(efeito.id,fid);
+ if(r==='ciclo'){toast('Essa ligação criaria um círculo na árvore.',true);return}
+ if(r==='ja'){toast('Essa ligação já existe.');bdSel=fid;bdRender();return}
+ DBX.save();const ni=S.fatos.findIndex(x=>x.id===fid)+1,ne=S.fatos.findIndex(x=>x.id===efeito.id)+1;
+ bdSel=fid;bdRender();toast(`F${ni} ligado como causa de F${ne}. Agora clique na causa de F${ni}, ou selecione outro efeito.`)},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.bd){e.preventDefault();e.target.click()}});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.bdcol||!S||!P.editar(S))return;e.stopImmediatePropagation();const f=fatoById(el.dataset.bdcol);if(f){f.col=+el.value;DBX.save();bdRender()}},true);
+
+/* alertas */
+const validarArv0=validar;
+validar=function(inv){const V=validarArv0(inv);if(!inv.arvore||!inv.arvore.rootId)return V;const old=S;S=inv;try{
+ inv.arvore.nodes.forEach(n=>{const f=inv.fatos.find(x=>x.id===n.fatoId);if(!f)return;const c=colunaDe(f);const i=inv.fatos.indexOf(f)+1;
+  const temCausa=inv.arvore.edges.some(e=>e.to===n.id);
+  if(n.raiz&&c<=2)V[3].push({t:'a',m:`F${i} é causa raiz, mas parece ato da pessoa ou condição do local. Pergunte por que isso aconteceu: normalmente há uma causa de gestão por trás.`});
+  if(!n.raiz&&!temCausa&&c===4&&n.id!==inv.arvore.rootId)V[3].push({t:'a',m:`F${i} parece uma causa de gestão sem causa anterior: avalie marcar como causa raiz.`});
+ })}finally{S=old}return V};
 /* =====================================================================
    ETAPA 7 · CUSTOS — Calculadora de Custo de Incidentes/Acidentes dentro
    da investigação. Mesma lógica da calculadora do GitHub (planilha oficial
