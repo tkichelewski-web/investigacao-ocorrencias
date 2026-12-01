@@ -1093,6 +1093,11 @@ function analiseHTML(L,i){if(!L.length)return '';
 .dst{font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;white-space:nowrap}
 .dst.pendente{background:var(--crit-bg);color:var(--crit)}
 .f-orig{font-size:11px;color:var(--muted);margin-top:3px}
+.sim{grid-template-columns:190px 1fr!important;gap:4px 18px!important;padding:12px 16px!important}
+.sim .meta .tag{display:inline-block;white-space:normal;max-width:100%;margin-top:5px;line-height:1.3}
+.sim .txt{font-size:13px!important;line-height:1.5}
+.sim .txt .ac{margin-top:5px!important}
+@media(max-width:700px){.sim{grid-template-columns:1fr!important}}
 .hip{font-size:10px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.3px}
 @media(max-width:900px){.ff-novo{grid-template-columns:1fr}.flist li{grid-template-columns:30px 1fr}.flist li .meta,.flist li .x{grid-column:2}}
 `;document.head.appendChild(st)})();
