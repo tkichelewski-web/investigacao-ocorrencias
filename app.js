@@ -92,7 +92,7 @@ function discMsg(txt){return hits(txt,CONFIG.disciplinar).length?`<span class="a
 /* ===================== CAMADA DE DADOS =====================
    No protótipo: localStorage. No sistema final: trocar estas funções
    por chamadas ao Supabase (tabelas investigacoes, historico, config). */
-const DBKEY='inv-ssma-v3';
+const DBKEY='inv-ssma-v5';
 let DB=null;
 const DBX={
   load(){try{DB=JSON.parse(localStorage.getItem(DBKEY))}catch(e){DB=null}
@@ -240,7 +240,9 @@ function seed(){
    ['Após os respingos, o operador voltou dirigindo a empilhadeira e só lavou o corpo ao chegar ao almoxarifado.','Entrevista – envolvido'], //20
    ['O almoxarifado não tem solução descontaminante nem chuveiro de emergência no trajeto.','Entrevista – testemunha'],                     //21
    ['A empilhadeira é nova na frota, sem falhas relatadas e com a preventiva em dia.','Documento (AST/IT/FOP/checklist)'],                  //22
-   ['O operador tem treinamento em empilhadeira, NR-26 e PPRO.','Documento (AST/IT/FOP/checklist)']                                        //23
+   ['O operador tem treinamento em empilhadeira, NR-26 e PPRO.','Documento (AST/IT/FOP/checklist)'],                                       //23
+   ['Acho que o operador estava com pressa porque a Destilaria cobrou.','Entrevista – testemunha'],                                        //24
+   ['O operador não teve cuidado na manobra.','Entrevista – liderança']                                                                    //25
   ]);
   g.fatos[14].hipotese=true;
   g.fatos[18].fora='Contexto (não é causa)';g.fatos[21].fora='Não contribuiu para o evento';g.fatos[22].fora='Contexto (não é causa)';
@@ -268,11 +270,11 @@ function seed(){
     tar_norm:'Até 2025 a soda vinha em caminhão-tanque e descarregava direto no tanque da Destilaria.',
     tar_dif:'Em 2026 passou a vir em IBC e a gente começou a levar com empilhadeira.',
     tar_porq:'Foi uma mudança de fornecimento. Não abrimos GMUD e a AST não foi revisada.'}},
-   {id:E4,papel:'Compras/recebimento/fornecedor',matricula:'',nome:'Recebimento de materiais (exemplo)',cargo:'Auxiliar de Almoxarifado',data:'2026-11-24',local:'Doca de recebimento',por:USERS.tecnico.nome,respostas:{
+   {id:E4,papel:'Compras/recebimento',matricula:'',nome:'Recebimento de materiais (exemplo)',cargo:'Auxiliar de Almoxarifado',data:'2026-11-24',local:'Doca de recebimento',por:USERS.tecnico.nome,respostas:{
     mat_norm:'Confiro nota, quantidade e lacre.',
     mat_dif:'Não existe checklist de integridade do IBC. Esse chegou em 04/11 e foi direto para o estoque.',
     docs:'Pedimos ao fornecedor certificado UN, data de fabricação e inspeções: até agora não mandaram.'}}];
-  [[2,E1,'narr'],[4,E1,'depois'],[16,E1,'meio_dif'],[17,E1,'tar_dif'],[18,E1,'ind_dif'],[19,E1,'tar_norm'],[20,E1,'depois'],[21,E2,'depois'],[13,E3,'tar_dif'],[14,E3,'tar_porq'],[9,E4,'mat_dif'],[11,E4,'mat_dif'],[10,E4,'docs']].forEach(([i,e,b])=>g.fatos[i-1].origem={ent:e,bloco:b});
+  [[2,E1,'narr'],[4,E1,'depois'],[16,E1,'meio_dif'],[17,E1,'tar_dif'],[18,E1,'ind_dif'],[19,E1,'tar_norm'],[20,E1,'depois'],[21,E2,'depois'],[13,E3,'tar_dif'],[14,E3,'tar_porq'],[24,E2,'x'],[25,E3,'x'],[9,E4,'mat_dif'],[11,E4,'mat_dif'],[10,E4,'docs']].forEach(([i,e,b])=>g.fatos[i-1].origem={ent:e,bloco:b});
   g.fatos[12].fora='Contexto (não é causa)';
   N=mkTree(g,[1,2,3,4,6,8,15,9,11,10,5,12,14,7],[[2,1],[3,2],[4,2],[6,2],[8,3],[15,3],[9,8],[11,9],[10,8],[5,4],[12,5],[14,12],[7,6]],[11,10,12,14,7],
     {11:['FT5 – Padrões de trabalho inadequados','04.1 – Controle de padrões e procedimentos'],10:['FT6 – Deficiência nas aquisições','03.5 – Ger. de riscos em aquisições'],12:['FT5 – Padrões de trabalho inadequados','03.2 – Ger. de riscos – segurança do trabalho'],14:['FT1 – Liderança inadequada','03.2 – Ger. de riscos – segurança do trabalho'],7:['FT4 – Ferramentas e equipamentos inadequados','04.3 – EPIs e EPCs']});
@@ -287,6 +289,20 @@ function seed(){
   g.licoes=['Mudança de fornecimento muda o risco da tarefa: toda mudança passa por GMUD antes de começar.','Recipiente de químico só é aceito e movimentado com integridade comprovada.'];
   g.historico=[H('Investigação criada a partir do comunicado COM-2026-0470',USERS.tecnico.nome,'20/11/2026 14:10')];
   db.investigacoes.unshift(g);
+
+  /* 7 — colhedora / faquinha improvisada (exemplo do formulário de levantamento dentro do sistema) */
+  let h=novaInv('PB');h.id='INV-PB-2627-022';h.criadoPor='Técnico de Segurança PB';h.criadoEm='2026-11-25';
+  Object.assign(h.ocorrencia,{classificacao:'ASA – Tratamento médico',titulo:'Corte no antebraço em faquinha improvisada no rolo tombador da colhedora',setor:'Preparo e Plantio',local:'Agrícola › Frente 09 – Colheita de muda – Fazenda Poty',data:'2026-11-24',hora:'14:30',turno:'B',
+    descricao:'O operador de máquinas agrícolas dirigiu-se à colhedora reserva frota 200112, parada para manutenção corretiva (OS nº 473028) e bloqueada conforme o procedimento de LOTO, para entregar ao mecânico uma chave buscada no caminhão oficina, pois o mecânico estava posicionado entre as partes do equipamento finalizando o fechamento da tampa do corte de base. Durante a aproximação para a passagem da ferramenta, resvalou o antebraço direito na quina cortante de uma faquinha soldada de forma improvisada no suporte do rolo tombador, diferente da condição original de fábrica, ocasionando um ferimento corto-contuso. Foi atendido no Pronto-Socorro de Pereira Barreto, submetido a sutura e liberado.',comunicado:'COM-2026-0481',
+    evento:'Corte/perfuração',atividade:'Manutenção automotiva/agrícola',agente:'Colhedora'});
+  h.envolvido={nome:'Fulano (exemplo)',matricula:'',idade:'43',cargo:'Operador Máq. Agrícolas III',admissao:'2012-02-02',experiencia:'14 anos',empresa:'Usina Santa Adélia',tipoLesao:'Corto-contuso',parteCorpo:'Braço',cat:''};
+  h.comite=[{matricula:'',nome:'Supervisor Agrícola (exemplo)',cargo:'Supervisor Agrícola',papel:'Supervisor/Líder da área'},{matricula:'',nome:'Técnico de Segurança PB',cargo:'Técnico Segurança do Trabalho',papel:'Técnico de Segurança'},{matricula:'',nome:'Fulano (exemplo)',cargo:'Operador Máq. Agrícolas III',papel:'Envolvido/Acidentado'}];
+  h.responsavel={matricula:'',nome:'Supervisor Agrícola (exemplo)',cargo:'Supervisor Agrícola'};
+  const P1=uid(),P2=uid();
+  h.entrevistas=[{id:P1,papel:'Envolvido/acidentado',matricula:'',nome:'Fulano (exemplo)',cargo:'Operador Máq. Agrícolas III',data:'2026-11-25',por:'Técnico de Segurança PB'},{id:P2,papel:'Testemunha',matricula:'',nome:'Mecânico (exemplo)',cargo:'Mecânico Automotivo III',data:'2026-11-25',por:'Técnico de Segurança PB'}];
+  h.checklist={cen:{"c26": {"r": "NA", "d": ""}, "c27": {"r": "NA", "d": ""}, "c27": {"r": "NA", "d": ""}, "c29": {"r": "NA", "d": "Condição insegura decorre de componente improvisado (ver 3.3 e 3.10)."}, "c30": {"r": "NA", "d": ""}, "c31": {"r": "Sim", "d": "Faquinha soldada de forma improvisada no suporte do rolo tombador, diferente da condição original de fábrica (na colhedora 200106 a peça mantém as características de fábrica)."}, "c32": {"r": "Não", "d": "Equipamento bloqueado conforme procedimento de LOTO."}, "c33": {"r": "NA", "d": ""}, "c34": {"r": "NA", "d": ""}, "c35": {"r": "NA", "d": ""}, "c36": {"r": "NA", "d": ""}, "c37": {"r": "NA", "d": ""}, "c38": {"r": "NA", "d": ""}, "c39": {"r": "Sim", "d": "Colhedora reserva 200112 com componente improvisado e quina cortante exposta no suporte do rolo tombador."}, "c40": {"r": "Não", "d": "Mecânico posicionado entre as partes do equipamento no fechamento da tampa; operador aproximou-se para a passagem da ferramenta."}, "c42": {"r": "NA", "d": ""}, "c43": {"r": "NA", "d": ""}, "c44": {"r": "NA", "d": ""}, "c45": {"r": "Não", "d": ""}, "c46": {"r": "NA", "d": ""}, "c47": {"r": "NA", "d": ""}, "c48": {"r": "NA", "d": ""}, "c49": {"r": "NA", "d": ""}, "c50": {"r": "NA", "d": ""}, "c51": {"r": "NA", "d": ""}, "c52": {"r": "Não", "d": "LOTO aplicado durante a manutenção."}, "c54": {"r": "Não", "d": "Evento às 14h30, período diurno."}, "c55": {"r": "NA", "d": ""}, "c56": {"r": "NA", "d": ""}, "c57": {"r": "Não", "d": ""}, "c58": {"r": "Não", "d": ""}, "c59": {"r": "NA", "d": ""}, "c60": {"r": "Não", "d": ""}, "c61": {"r": "NA", "d": ""}, "c62": {"r": "Não", "d": ""}, "c63": {"r": "NA", "d": ""}, "c64": {"r": "Não", "d": ""}, "c65": {"r": "Não", "d": ""}, "c66": {"r": "Não", "d": ""}, "c67": {"r": "NA", "d": "Atividade em campo."}, "c68": {"r": "Não", "d": ""}, "c69": {"r": "NA", "d": ""}, "c70": {"r": "Não", "d": ""}, "c71": {"r": "Não", "d": ""}, "c72": {"r": "NA", "d": ""}, "c73": {"r": "Não", "d": ""}, "c77": {"r": "NA", "d": "Manutenção corretiva em campo mediante OS nº 473028, com equipamento bloqueado (LOTO)."}, "c78": {"r": "Sim", "d": "A AST AGR 52 (operacional da colhedora) prevê o risco de corte e suas consequências, porém não contempla a etapa de auxílio do operador à equipe mecânica."}, "c79": {"r": "Sim", "d": "Não há critério de verificação da condição original (identificação de modificações e improvisos) na liberação de reformas e manutenções; o improviso não foi identificado nas três reformas realizadas na PB."}, "c80": {"r": "NA", "d": ""}, "c81": {"r": "NA", "d": ""}, "c82": {"r": "NA", "d": ""}, "c83": {"r": "NA", "d": ""}, "c84": {"r": "NA", "d": ""}, "c85": {"r": "Sim", "d": "Gestão de Mudanças (GMUD) não implantada na empresa; procedimento em fase de projeto piloto."}},ent:{[P1]:{"e17": {"r": "0h30", "d": "Turno iniciado às 14h00 (troca com o outro operador); evento às 14h30."}, "e18": {"r": "Normal", "d": ""}, "e19": {"r": "Não rotineiro", "d": "Apoio do operador à equipe mecânica, atividade não prevista na AST."}, "e20": {"r": "Não", "d": ""}, "e21": {"r": "Sim", "d": "Colhedora reserva parada para manutenção corretiva no início do turno; operador apoiou o mecânico buscando e entregando ferramenta."}, "e23": {"r": "Sim", "d": "Corte-contuso no antebraço direito."}, "e24": {"r": "43 anos", "d": ""}, "e25": {"r": "masculino", "d": ""}, "e26": {"r": "14 anos", "d": "Operador Máq. Agrícolas III"}, "e27": {"r": "14 anos", "d": "Admissão em 02/02/2012"}, "e28": {"r": "não informado", "d": ""}, "e29": {"r": "não informado", "d": ""}, "e32": {"r": "Não", "d": "Possui os treinamentos normativos inerentes ao cargo."}, "e33": {"r": "Não", "d": ""}, "e34": {"r": "Não", "d": ""}, "e35": {"r": "Não", "d": ""}, "e36": {"r": "Sim", "d": "Aproximou-se do alcance da quina cortante da faquinha ao entregar a ferramenta."}, "e37": {"r": "Não", "d": ""}, "e38": {"r": "Não", "d": ""}, "e39": {"r": "Não", "d": "Equipamento bloqueado (LOTO)."}, "e40": {"r": "Não", "d": ""}, "e42": {"r": "Não", "d": ""}, "e43": {"r": "Não", "d": ""}, "e44": {"r": "Não", "d": ""}, "e45": {"r": "Não", "d": ""}, "e46": {"r": "Não", "d": ""}, "e47": {"r": "Não", "d": ""}, "e48": {"r": "Não", "d": ""}, "e49": {"r": "Não", "d": ""}, "e50": {"r": "Não", "d": ""}, "e51": {"r": "Não", "d": ""}, "e53": {"r": "Não", "d": ""}, "e54": {"r": "Não", "d": ""}, "e55": {"r": "Não", "d": ""}, "e56": {"r": "Não", "d": ""}, "e57": {"r": "Não", "d": ""}, "e58": {"r": "Sim", "d": "Apoiou o mecânico buscando e entregando a ferramenta, atividade não prevista na AST."}, "e59": {"r": "Não", "d": ""}, "e61": {"r": "Não", "d": "A AST não contempla a etapa de auxílio à equipe mecânica."}, "e62": {"r": "Não", "d": ""}, "e63": {"r": "Não", "d": ""}, "e64": {"r": "Não", "d": ""}, "e65": {"r": "Não", "d": ""}, "e66": {"r": "Não", "d": ""}, "e67": {"r": "Não", "d": ""}, "e68": {"r": "Não", "d": ""}, "e70": {"r": "Não", "d": ""}, "e71": {"r": "Não", "d": ""}, "e72": {"r": "Não", "d": ""}, "e73": {"r": "Não", "d": ""}, "e74": {"r": "Não", "d": "Frente com efetivo normal e mecânico dedicado."}, "e75": {"r": "Sim", "d": "AST AGR 52 não contempla a etapa de auxílio do operador à equipe mecânica."}, "e76": {"r": "Não", "d": ""}, "e77": {"r": "Não", "d": ""}, "e78": {"r": "Não", "d": ""}, "e79": {"r": "Sim", "d": "Improviso não identificado nas reformas e manutenções realizadas na PB."}, "e80": {"r": "Não", "d": ""}, "e81": {"r": "Não", "d": ""}, "e82": {"r": "Não", "d": ""}, "e84": {"r": "Sim", "d": "Liberação de reformas e manutenções sem critério de verificação da condição original do equipamento."}, "e85": {"r": "Não", "d": ""}, "e87": {"r": "Não", "d": "Frente com efetivo normal e mecânico dedicado."}, "e88": {"r": "Não", "d": ""}, "e90": {"r": "NA", "d": "Atividade sem PT; manutenção sob OS nº 473028 e LOTO."}, "e91": {"r": "Sim", "d": "Não há método definido para o apoio do operador à manutenção."}, "e92": {"r": "Não", "d": ""}, "e93": {"r": "NA", "d": ""}, "e94": {"r": "Sim", "d": "Gestão de Mudanças (GMUD) não implantada; procedimento em fase de projeto piloto."}, "e95": {"r": "NA", "d": ""}, "e96": {"r": "Sim", "d": "AST AGR 52 não contempla a etapa de auxílio à equipe mecânica."}, "e97": {"r": "Não", "d": "LOTO aplicado conforme procedimento."}, "e98": {"r": "Não", "d": ""}, "e99": {"r": "NA", "d": ""}, "e101": {"r": "NA", "d": ""}, "e102": {"r": "NA", "d": ""}, "e103": {"r": "NA", "d": ""}, "e104": {"r": "NA", "d": ""}}}};
+  h.historico=[H('Investigação criada a partir do comunicado COM-2026-0481','Técnico de Segurança PB','25/11/2026 08:40')];
+  db.investigacoes.unshift(h);
   return db;
 }
 
@@ -1005,6 +1021,450 @@ if(window.claude&&typeof window.claude.use==='function'){
  claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
  claude.use('sample').then(s=>{iaSample=s;if(s)document.body.classList.remove('noia')}).catch(()=>{});
 }
+/* =====================================================================
+   ETAPA 3 · LEVANTAMENTO DE FATOS — versão simples ("menos é mais")
+   - Pessoas ouvidas: só uma linha de chips (matrícula puxa o nome).
+   - Roteiro de entrevista: 4 perguntas, fechado por padrão.
+   - Um campo para escrever o fato. Enquanto digita, o sistema avisa
+     se é achismo, julgamento, categoria, vago ou dois fatos juntos.
+   - "Melhorar com IA" reescreve o fato e sugere a pergunta que falta.
+   - Na etapa 4: lista de fatos fora da árvore; cada um entra na árvore
+     ou recebe o motivo de ficar fora (regra para enviar).
+   ===================================================================== */
+const ENT_PAPEIS=['Envolvido/acidentado','Quem faz a tarefa normalmente','Testemunha','Liderança da área','Compras/recebimento','Manutenção','Outro'];
+const ENT_FORA=['Não contribuiu para o evento','Contexto (não é causa)','Repete outro fato','Outro motivo'];
+const FONTES_DOC=['Observação no local','Documento (AST/IT/FOP/checklist)','Registro fotográfico','Sistema/telemetria','A confirmar'];
+
+function normEnt(inv){inv.entrevistas=inv.entrevistas||[];inv.fatos.forEach(f=>{if(f.fora===undefined)f.fora='';if(f.motivo===undefined)f.motivo='';if(f.hipotese===undefined)f.hipotese=false;if(f.ent===undefined)f.ent=f.origem?.ent||''})}
+function destinoFato(inv,f){if(inv.arvore.nodes.some(n=>n.fatoId===f.id))return 'arvore';if(f.fora&&(f.fora!=='Outro motivo'||(f.motivo||'').trim()))return 'fora';return 'pendente'}
+const fontePapel=p=>/acidentado/.test(p)?'Entrevista – envolvido':/Liderança/.test(p)?'Entrevista – liderança':'Entrevista – testemunha';
+
+/* ---------- análise instantânea do texto (sem IA, funciona sempre) ---------- */
+const ACHISMO=['acho','achamos','acredito','acredita-se','talvez','provavelmente','provável','possivelmente','possível','parece','aparentemente','pode ter','podem ter','deve ter','devem ter','supostamente','suponho','imagino','creio','ao que tudo indica'];
+const JULGA=['falta de atenção','desatenção','desatento','descuido','descuidado','negligên','imprudên','imperícia','não teve cuidado','não prestou atenção','deveria','ato inseguro','condição insegura','falha humana','falha operacional','culpa','displicên','distraído','excesso de confiança','comportamento inadequado','sem cuidado','irresponsá'];
+const VAGO=['inadequad','irregular','ruim','problema','algum ','alguma ','coisa','etc','normal','correto','incorret','precári','insuficiente'];
+const palavra=(s,w)=>new RegExp('(^|[^a-zà-ú])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(s);
+function analisarFato(txt,f){const s=(txt||'').trim().toLowerCase();const out=[];if(!s)return out;
+ const nw=s.split(/\s+/).length;
+ const a=ACHISMO.filter(w=>palavra(s,w));
+ if(a.length&&!(f&&f.hipotese))out.push({k:'achismo',t:'Isso é achismo',m:`“${a[0]}” é suposição. Escreva só o que foi visto, medido ou confirmado. Se ainda não dá para confirmar, marque como hipótese.`,hip:true,q:'Alguém viu isso? Dá para confirmar por foto, registro ou outra pessoa?'});
+ const j=JULGA.filter(w=>s.includes(w));
+ if(j.length)out.push({k:'julgamento',t:'Isso é julgamento',m:`“${j[0]}” julga a pessoa e não explica nada. Descreva o que ela fez ou deixou de fazer, e em que condição.`,q:'O que exatamente a pessoa fez? O que ela via e tinha à mão naquele momento?'});
+ const c=CONFIG.categorias.filter(w=>s===w||(nw<=4&&s.includes(w)));
+ if(c.length&&!j.length)out.push({k:'categoria',t:'Isso é uma categoria',m:'“'+c[0]+'” é um tipo de causa, não um fato. O que exatamente aconteceu ou existia?',q:'Nesse item, o que estava diferente do normal?'});
+ const v=VAGO.filter(w=>palavra(s+' ',w));
+ if(v.length&&!c.length)out.push({k:'vago',t:'Está vago',m:`“${v[0].trim()}” em quê? Diga o quê, onde, quanto ou desde quando.`,q:'Como estava? Quanto? Desde quando? Quem viu?'});
+ if(nw<4&&!c.length)out.push({k:'curto',t:'Curto demais',m:'Quem não estava lá precisa entender só lendo. Diga quem, o quê e onde.'});
+ if(s.length>170||(s.match(/\.\s+\S/g)||[]).length>=1)out.push({k:'dois',t:'Mais de um fato',m:'Separe em linhas: um fato por linha facilita montar a árvore.'});
+ const nomes=(typeof nomeTokens==='function'?nomeTokens(S||{}):[]).filter(t=>palavra(s,t));
+ if(nomes.length)out.push({k:'nome',t:'Nome do envolvido',m:'Troque o nome por “o operador”, “o colaborador” (NP 4.2).'});
+ return out}
+function analiseHTML(L,i){if(!L.length)return '';
+ return `<div class="fq">${L.map(x=>`<div class="fq-i ${x.k}"><b>${x.t}.</b> ${esc(x.m)}${x.q?`<div style="margin-top:2px"><b>Pergunte:</b> ${esc(x.q)}</div>`:''}${x.hip&&i!==undefined&&P.editar(S)?` <button class="lnk" data-fhip="${i}">Marcar como hipótese</button>`:''}</div>`).join('')}</div>`}
+
+/* ---------- estilos ---------- */
+(function(){const st=document.createElement('style');st.textContent=`
+.ff-novo{padding:14px 16px;display:grid;grid-template-columns:1fr 250px auto;gap:8px;align-items:start}
+.ff-novo textarea{min-height:44px;resize:vertical}
+.ff-novo .acts{display:flex;gap:6px}
+.ff-novo .msg{grid-column:1/-1;margin-top:-2px}
+.fq{display:flex;flex-direction:column;gap:3px;margin-top:5px}
+.fq-i{font-size:12px;line-height:1.45;padding:5px 8px;border-left:3px solid var(--warn);background:var(--warn-bg);color:var(--text)}
+.fq-i.julgamento,.fq-i.nome{border-left-color:var(--crit);background:var(--crit-bg)}
+.fq-ok{font-size:12px;color:var(--ok);margin-top:5px;font-weight:600}
+.lnk{background:none;border:0;padding:0;color:var(--info);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.flist{list-style:none;margin:0;padding:0}
+.flist li{display:grid;grid-template-columns:38px 1fr 230px 28px;gap:10px;padding:10px 16px;border-top:1px solid var(--line);align-items:start}
+.flist li .n{font-weight:700;color:var(--muted);padding-top:7px;font-variant-numeric:tabular-nums}
+.flist textarea{width:100%;min-height:36px;resize:vertical}
+.flist .meta{display:flex;flex-direction:column;gap:4px}
+.flist .hipl{font-size:12px;display:flex;gap:6px;align-items:center;color:var(--muted)}
+.flist .hipl.on{color:var(--warn);font-weight:700}
+.pess{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:4px 8px;font-size:12px}
+.chip b{font-weight:600}.chip span{color:var(--muted)}.chip button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 0 0 2px;font-size:13px}
+.pess-novo{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 16px 12px}
+.pess-novo input,.pess-novo select{height:30px}
+.roteiro{margin:0 16px 12px;font-size:13px}.roteiro summary{cursor:pointer;color:var(--info);font-weight:600}
+.roteiro ol{margin:8px 0 0;padding-left:20px;line-height:1.7}.roteiro .muted{font-size:12px}
+.ia-sug{margin-top:6px;border:1px solid var(--line);border-left:3px solid var(--info);padding:8px 10px;font-size:12.5px;background:var(--surface)}
+.ia-sug .r{font-weight:600;margin:4px 0}.ia-sug .q{color:var(--muted)}
+.fora-l li{grid-template-columns:38px 1fr 260px}
+.dst{font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;white-space:nowrap}
+.dst.pendente{background:var(--crit-bg);color:var(--crit)}
+.f-orig{font-size:11px;color:var(--muted);margin-top:3px}
+.hip{font-size:10px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.3px}
+@media(max-width:900px){.ff-novo{grid-template-columns:1fr}.flist li{grid-template-columns:30px 1fr}.flist li .meta,.flist li .x{grid-column:2}}
+`;document.head.appendChild(st)})();
+
+/* ---------- Etapa 3 ---------- */
+let iaFato={};  // resultado da IA por fato (id) ou 'novo'
+const rFatos0=rFatos;
+function fonteSel(attr,f){const pes=S.entrevistas;const cur=f&&f.ent?'p:'+f.ent:(f?f.fonte:'');
+ const lst=[...pes.map(p=>[`p:${p.id}`,`${p.nome||'(sem nome)'} · ${p.papel}`]),...FONTES_DOC.map(x=>[x,x])];
+ if(cur&&!lst.some(x=>x[0]===cur))lst.push([cur,cur]);
+ return `<select class="inp" ${attr} aria-label="Quem informou"><option value="">Quem informou?</option>${pes.length?'<optgroup label="Pessoas ouvidas">':''}${lst.slice(0,pes.length).map(([v,t])=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(t)}</option>`).join('')}${pes.length?'</optgroup>':''}<optgroup label="Outras fontes">${lst.slice(pes.length).map(([v,t])=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(t)}</option>`).join('')}</optgroup></select>`}
+function iaSugHTML(key,i){const r=iaFato[key];if(!r)return '';if(r.busy)return '<div class="ia-sug">Analisando…</div>';if(r.erro)return `<div class="ia-sug">${esc(r.erro)}</div>`;
+ return `<div class="ia-sug"><div><b>IA:</b> ${esc(r.avaliacao||'')}</div>${r.reescrita?`<div class="r">“${esc(r.reescrita)}”</div>`:''}${r.pergunta?`<div class="q">Pergunte ainda: ${esc(r.pergunta)}</div>`:''}
+  <div style="margin-top:6px;display:flex;gap:8px">${r.reescrita?`<button class="btn sm" data-iausar="${key}" ${i!==undefined?`data-i="${i}"`:''}>Usar este texto</button>`:''}<button class="btn sm ghost" data-iafechar="${key}">Fechar</button></div></div>`}
+
+rFatos=function(){normEnt(S);const ed=P.editar(S);const pes=S.entrevistas;
+ const chips=pes.map(p=>`<span class="chip"><b>${esc(p.nome||'(sem nome)')}</b><span>${esc(p.papel)}</span>${ed?`<button data-pdel="${p.id}" title="Remover">✕</button>`:''}</span>`).join('');
+ const pessoas=`<div class="section"><header><h3>Pessoas ouvidas (${pes.length})</h3><span class="hint">Ouça pelo menos o envolvido e quem faz essa tarefa normalmente</span></header>
+  <div class="pess">${chips||'<span class="muted small">Ninguém ainda.</span>'}</div>
+  ${ed?`<div class="pess-novo"><input type="text" id="pMat" inputmode="numeric" placeholder="Matrícula" style="width:110px" aria-label="Matrícula"><input type="text" id="pNom" placeholder="Nome" style="width:230px" aria-label="Nome"><select id="pPap" aria-label="Papel">${opts(ENT_PAPEIS,pes.some(p=>/acidentado/.test(p.papel))?'':'Envolvido/acidentado')}</select><button class="btn sm" data-act="pAdd">Adicionar</button></div>`:''}
+  <details class="roteiro"><summary>Roteiro de entrevista</summary><ol>
+   <li><b>Conte o que aconteceu</b>, do começo. (Não interrompa.)</li>
+   <li><b>Como essa tarefa é feita normalmente?</b></li>
+   <li><b>O que foi diferente hoje?</b> Pessoa, tarefa, equipamento, local.</li>
+   <li><b>Por que estava diferente?</b> Alguém sabia?</li>
+   <li><b>O que foi feito logo depois?</b></li></ol>
+   <div class="muted">Cada diferença entre o normal e o que aconteceu hoje é um fato. Pergunte sem sugerir a resposta.</div></details></div>`;
+ const novo=ed?`<div class="ff-novo"><textarea class="inp" id="fNovo" placeholder="Escreva um fato: o que aconteceu ou existia, sem opinião. Enter adiciona." aria-label="Novo fato"></textarea>${fonteSel('id="fFonte"',null)}<div class="acts"><button class="btn primary" data-act="fAdd">Adicionar</button><button class="btn ghost ia-only" data-iafato="novo" title="A IA avalia o texto e sugere uma escrita mais clara">Melhorar com IA</button></div><div class="msg" id="fNovoMsg">${iaSugHTML('novo')}</div></div>`:'';
+ const lista=S.fatos.map((f,i)=>{const L=analisarFato(f.texto,f);
+  return `<li><span class="n">F${i+1}</span><div><textarea class="inp" rows="1" data-bind="fatos.${i}.texto" data-fq="${i}" aria-label="Fato F${i+1}">${esc(f.texto)}</textarea>${f.chk?`<div class="f-orig">Do formulário · ${esc(f.chk.c)} ${esc(f.chk.q)}</div>`:''}<div id="wf-${i}">${analiseHTML(L,i)}</div>${L.length&&ed?`<div class="ia-only" style="margin-top:4px"><button class="lnk" data-iafato="${f.id}" data-i="${i}">Melhorar com IA</button></div>`:''}<div id="wia-${i}">${iaSugHTML(f.id,i)}</div></div>
+   <div class="meta">${fonteSel(`data-fonte="${i}"`,f)}${f.hipotese?`<label class="hipl on" title="Desmarque quando o fato for confirmado"><input type="checkbox" data-bind="fatos.${i}.hipotese" data-re="1" checked> Hipótese (não confirmado)</label>`:''}</div>
+   <button class="x edit-only" data-delfato="${i}" title="Remover">✕</button></li>`}).join('');
+ const nProb=S.fatos.filter(f=>analisarFato(f.texto,f).length).length;
+ const fatos=`<div class="section"><header><h3>Fatos (${S.fatos.length})</h3><span class="hint">${nProb?`<b style="color:var(--warn)">${nProb} para melhorar</b> · `:''}um fato por linha</span><span class="right ia-only edit-only"><button class="btn sm ghost" data-ia="fatos">Revisar todos com IA</button></span></header>
+  ${novo}<ul class="flist">${lista||'<li style="display:block" class="muted small">Nenhum fato ainda.</li>'}</ul>
+  <div class="addrow edit-only"><button class="btn sm ghost" data-act="colar">Colar vários fatos</button></div><div id="colarBox"></div>${iaBox('fatos')}</div>`;
+ const html=rFatos0();const fotos=html.slice(html.indexOf('<div class="section"><header><h3>Registros fotográficos'));
+ return pessoas+fatos+fotos};
+
+/* ---------- Etapa 4: fatos fora da árvore ---------- */
+const rArvore0=rArvore;
+rArvore=function(){normEnt(S);const html=rArvore0();if(!S.arvore.rootId)return html;
+ const fora=S.fatos.map((f,i)=>({f,i})).filter(x=>destinoFato(S,x.f)!=='arvore');if(!fora.length)return html;
+ const pend=fora.filter(x=>destinoFato(S,x.f)==='pendente').length;
+ return html+`<div class="section" style="margin-top:14px"><header><h3>Fatos fora da árvore (${fora.length})</h3><span class="hint">${pend?`<b style="color:var(--crit)">${pend} sem decisão</b> · `:''}Cada fato entra na árvore (selecione o nó e adicione como antecedente) ou diga por que fica fora</span></header>
+  <ul class="flist fora-l">${fora.map(({f,i})=>`<li><span class="n">F${i+1}</span><div>${esc(f.texto)}${f.hipotese?' <span class="hip">Hipótese</span>':''}</div>
+   <div><select class="inp" data-bind="fatos.${i}.fora" data-re="1" aria-label="Por que fica fora"><option value="">⚠ Sem decisão</option>${ENT_FORA.map(o=>`<option ${o===f.fora?'selected':''}>${o}</option>`).join('')}</select>
+   ${f.fora==='Outro motivo'?`<input class="inp" style="margin-top:4px" placeholder="Qual motivo?" data-bind="fatos.${i}.motivo" value="${esc(f.motivo)}">`:''}</div></li>`).join('')}</ul></div>`};
+
+/* ---------- eventos ---------- */
+function addFatoNovo(){const ta=$('#fNovo');const t=(ta?.value||'').trim().replace(/\s+/g,' ');if(!t){ta?.focus();return}
+ const v=$('#fFonte').value;const f={id:uid(),texto:t,fonte:'',ent:'',fora:'',motivo:'',hipotese:false};
+ if(v.startsWith('p:')){const p=S.entrevistas.find(x=>x.id===v.slice(2));f.ent=p.id;f.fonte=fontePapel(p.papel)}else f.fonte=v;
+ S.fatos.push(f);delete iaFato.novo;DBX.save();const y=window.scrollY;render();window.scrollTo(0,y);
+ const L=analisarFato(t,f);toast(L.length?`F${S.fatos.length} adicionado. Veja a dica abaixo dele.`:`F${S.fatos.length} adicionado.`);
+ const n=$('#fNovo');if(n){n.focus()}const s=$('#fFonte');if(s)s.value=v}
+document.addEventListener('input',e=>{const el=e.target;if(!S||VIEW!=='inv')return;
+ if(el.id==='fNovo'){const m=$('#fNovoMsg');if(m){const L=analisarFato(el.value);m.innerHTML=(L.length?analiseHTML(L):(el.value.trim().split(/\s+/).length>=5?'<div class="fq-ok">✓ Parece um fato claro.</div>':''))+iaSugHTML('novo')}}
+ if(el.dataset.fq!==undefined){const i=+el.dataset.fq;const w=$('#wf-'+i);if(w)w.innerHTML=analiseHTML(analisarFato(el.value,S.fatos[i]),i)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='fNovo'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();addFatoNovo()}});
+document.addEventListener('change',async e=>{const el=e.target;if(!S||VIEW!=='inv')return;
+ if(el.dataset.fonte!==undefined&&P.editar(S)){const f=S.fatos[+el.dataset.fonte];const v=el.value;
+  if(v.startsWith('p:')){const p=S.entrevistas.find(x=>x.id===v.slice(2));f.ent=p.id;f.fonte=fontePapel(p.papel)}else{f.ent='';f.fonte=v}DBX.save();e.stopImmediatePropagation()}
+ if(el.id==='pMat'){const m=el.value.replace(/\D/g,'');if(m.length<5)return;let r=null;try{r=await buscarAtivo(m)}catch(x){}
+  if(r){$('#pNom').value=r.nome;$('#pNom').dataset.cargo=r.cargo||''}else toast(`Matrícula ${m} não encontrada no ATIVOS. Se for terceiro, digite o nome.`,true)}
+},true);
+document.addEventListener('click',async e=>{if(!S||VIEW!=='inv')return;
+ const t=e.target.closest('[data-act],[data-pdel],[data-fhip],[data-iafato],[data-iausar],[data-iafechar]');if(!t)return;const ed=P.editar(S);
+ if(t.dataset.act==='fAdd'&&ed){e.stopImmediatePropagation();addFatoNovo();return}
+ if(t.dataset.act==='pAdd'&&ed){e.stopImmediatePropagation();const nome=$('#pNom').value.trim();if(!nome){toast('Digite a matrícula ou o nome.',true);$('#pMat').focus();return}
+  S.entrevistas.push({id:uid(),papel:$('#pPap').value||'Outro',matricula:$('#pMat').value.replace(/\D/g,''),nome,cargo:$('#pNom').dataset.cargo||'',data:today(),por:USERS[DB.perfil].nome});DBX.save();render();$('#pMat')?.focus();return}
+ if(t.dataset.pdel&&ed){if(S.fatos.some(f=>f.ent===t.dataset.pdel)){toast('Há fatos ligados a esta pessoa. Troque a fonte deles antes.',true);return}S.entrevistas=S.entrevistas.filter(p=>p.id!==t.dataset.pdel);DBX.save();render();return}
+ if(t.dataset.fhip!==undefined&&ed){S.fatos[+t.dataset.fhip].hipotese=true;DBX.save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(t.dataset.iafechar){delete iaFato[t.dataset.iafechar];const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(t.dataset.iausar){const k=t.dataset.iausar,r=iaFato[k];if(!r)return;
+  if(k==='novo'){$('#fNovo').value=r.reescrita;delete iaFato.novo;$('#fNovoMsg').innerHTML=analiseHTML(analisarFato(r.reescrita));$('#fNovo').focus()}
+  else{const i=+t.dataset.i;S.fatos[i].texto=r.reescrita;delete iaFato[k];DBX.save();const y=window.scrollY;render();window.scrollTo(0,y);toast(`F${i+1} reescrito.`)}return}
+ if(t.dataset.iafato){const k=t.dataset.iafato;const txt=k==='novo'?($('#fNovo')?.value||'').trim():S.fatos[+t.dataset.i]?.texto;
+  if(!txt){toast('Escreva o fato primeiro.',true);return}if(!iaSample){toast('IA indisponível nesta visualização.',true);return}
+  iaFato[k]={busy:true};const y=window.scrollY;if(k==='novo')$('#fNovoMsg').innerHTML=iaSugHTML('novo');else{render();window.scrollTo(0,y)}
+  const o=S.ocorrencia;const prompt=`Você ajuda técnicos de segurança da Usina Santa Adélia a escrever FATOS para uma árvore de causas.
+Um fato é objetivo e verificável: o que aconteceu ou existia (quem/qual equipamento, o quê, onde, quanto, quando). Não é opinião, suposição, julgamento da pessoa, categoria genérica nem causa. Um fato por frase. Não use o nome do acidentado.
+Ocorrência: ${o.titulo} — ${o.descricao}
+Texto escrito pelo técnico: "${txt}"
+Responda SOMENTE JSON: {"tipo":"fato|achismo|julgamento|vago|categoria|mais de um fato","avaliacao":"1 frase direta dizendo o que está bom ou o que está errado (ex.: Isso é achismo, seja mais claro)","reescrita":"o fato reescrito de forma objetiva, sem inventar informação; se faltar dado, use [colchetes] para o que precisa ser preenchido; vazio se já estiver bom","pergunta":"a pergunta que o técnico deve fazer para confirmar ou completar o fato"}`;
+  try{const r=await iaSample.json(prompt,{modelTier:'default'});iaFato[k]=typeof r==='object'&&r?r:{avaliacao:String(r)}}
+  catch(x){iaFato[k]={erro:x?.code==='rate_limited'?'Muitas solicitações agora; tente em alguns minutos.':'Não foi possível analisar agora.'}}
+  if(k==='novo'){const m=$('#fNovoMsg');if(m)m.innerHTML=iaSugHTML('novo')}else{const y2=window.scrollY;render();window.scrollTo(0,y2)}}
+},true);
+
+/* ---------- regras ---------- */
+const validar0=validar;
+validar=function(inv){const V=validar0(inv);normEnt(inv);const E=(i,m)=>V[i].push({t:'e',m}),A=(i,m)=>V[i].push({t:'a',m});
+ V[2]=V[2].filter(x=>!/parece julgamento ou hipótese/.test(x.m));
+ const obrig=analiseObrigatoria(inv);const ne=inv.entrevistas.length;
+ if(obrig&&ne<2)E(2,`${ne} pessoa(s) ouvida(s). Ouça pelo menos o envolvido e mais uma pessoa.`);
+ else if(!obrig&&ne<1)A(2,'Ninguém foi ouvido.');
+ if(ne&&!inv.entrevistas.some(e=>/normalmente/.test(e.papel||'')))A(2,'Ouça quem faz essa tarefa normalmente: é quem melhor mostra o que foi diferente.');
+ const old=S;S=inv;try{
+  const G={};inv.fatos.forEach((f,i)=>analisarFato(f.texto,f).forEach(x=>{(G[x.t]=G[x.t]||[]).push('F'+(i+1))}));
+  Object.entries(G).forEach(([t,L])=>A(2,`${t}: ${L.join(', ')}.`));
+  if(inv.arvore.rootId){
+   const pend=inv.fatos.map((f,i)=>({f,i})).filter(x=>destinoFato(inv,x.f)==='pendente');
+   if(pend.length)E(3,`${pend.length} fato(s) fora da árvore sem decisão: ${pend.map(x=>'F'+(x.i+1)).join(', ')}. Coloque na árvore ou diga por que fica fora (lista abaixo da árvore).`);
+   const hipArv=inv.fatos.filter(f=>f.hipotese&&inv.arvore.nodes.some(n=>n.fatoId===f.id));
+   hipArv.forEach(f=>{const k=V[3].findIndex(x=>/origem não concluído/.test(x.m)&&x.m.includes(f.texto.slice(0,40)));if(k>=0)V[3].splice(k,1)});
+   if(hipArv.length)A(3,`${hipArv.length} hipótese(s) na árvore (tracejadas). O plano de ação precisa cobrir cada uma.`);
+  }}finally{S=old}
+ return V};
+
+/* ---------- árvore: hipótese tracejada ---------- */
+const treeSVG0=treeSVG;
+treeSVG=function(exp){let s=treeSVG0(exp);if(!S)return s;
+ S.arvore.nodes.forEach(n=>{const f=fatoById(n.fatoId);if(f&&f.hipotese){const tag0=`<g class="node" data-node="${n.id}"><rect `;s=s.replace(tag0,tag0+'stroke-dasharray="6 4" ');
+  const m=s.indexOf(`<g class="node" data-node="${n.id}">`);if(m>=0){const r=s.slice(m).match(/<rect[^>]*? x="([\d.]+)" y="([\d.]+)"/);if(r){const tag=`<text x="${+r[1]+6}" y="${+r[2]+13}" font-family="Open Sans, Arial" font-size="9" font-weight="700" fill="#8A6320">HIPÓTESE</text>`;const end=s.indexOf('</g>',m);s=s.slice(0,end)+tag+s.slice(end)}}}});
+ return s};
+/* =====================================================================
+   FORMULÁRIO DE LEVANTAMENTO DE FATOS E ENTREVISTAS dentro da etapa 3
+   (mesmas perguntas do formulário em Excel: ABA 1 - Fatos e ABA 2 - Entrevista)
+   Regra: resposta que indica desvio (Sim) pede a descrição, e a descrição
+   vira um fato automaticamente — que depois precisa entrar na árvore ou
+   ter o motivo de ficar fora.
+   ===================================================================== */
+const CK_CEN=[{"n": "2", "t": "Vazamento", "q": [["c26","2.1","Nome do produto vazado",{"tipo":"texto"}],["c27","2.2","Quantidade de produto vazado",{"tipo":"texto"}]]}, {"n": "3", "t": "Máquinas, equipamentos e ferramentas", "q": [["c29", "3.1", "Proteção física inadequada ou inexistente?"], ["c30", "3.2", "Dispositivo de parada de emergência localizado em área de difícil acesso ou distante?"], ["c31", "3.3", "Fabricação ou instalação inadequada?"], ["c32", "3.4", "Falha de dispositivos de segurança?"], ["c33", "3.5", "Veículo sem freio, buzina, sinal sonoro de marcha à ré, etc...?"], ["c34", "3.6", "Instalação elétrica inadequada, fios expostos, etc...?"], ["c35", "3.7", "Bancada de trabalho inadequada, excessivamente baixa ou alta?"], ["c36", "3.8", "Escadas/andaime/PTA não conformes com procedimento?"], ["c37", "3.9", "Ferramentas e EPIs do setor elétrico sem ensaio de isolamento elétrico?"], ["c38", "3.10", "Mangueiras utilizadas não estavam em boas condições?"], ["c39", "3.11", "Máquinas e Equipamentos inadequados ou defeituosas?"], ["c40", "3.12", "Espaço físico ou distância para realizar o trabalho insuficientes/inadequados?"]]}, {"n": "4", "t": "Energia, medições e bloqueio", "q": [["c42", "4.1", "Contato com superfície aquecida?"], ["c43", "4.2", "Projeção de líquidos ou gases sob pressão? Qual pressão?"], ["c44", "4.3", "Projeção de substância aquecida?"], ["c45", "4.4", "Deslocamento de objeto pesado? Qual peso? Qual dimensão?"], ["c46", "4.5", "Contaminantes presentes? Qual concentração?"], ["c47", "4.6", "Incompatibilidade química? Reação?"], ["c48", "4.7", "Medição de pressão incorreta ou inexistente?"], ["c49", "4.8", "Medição de temperatura incorreta ou inexistente?"], ["c50", "4.9", "Medição de vazão incorreta ou inexistente?"], ["c51", "4.10", "Medição de nível incorreta ou inexistente?"], ["c52", "4.11", "LOTO incorreto ou inexistente?"]]}, {"n": "5", "t": "Local e ambiente", "q": [["c54", "5.1", "Iluminação inadequada?"], ["c55", "5.2", "Ventilação inadequada?"], ["c56", "5.3", "Construção predial inadequada?"], ["c57", "5.4", "Presença de Animais peçonhentos?"], ["c58", "5.5", "Visibilidade insuficiente ou comprometida?"], ["c59", "5.6", "Exposição a ruído, radiações, temperatura extrema?"], ["c60", "5.7", "Área, escadas, corredores ou rotas de fuga obstruídas?"], ["c61", "5.8", "Proteções e barreiras inadequadas?"], ["c62", "5.9", "Organização e limpeza inadequada?"], ["c63", "5.10", "Equipamentos de emergências obstruídos ou danificados? Ex: Extintores, hidrantes, chuveiros e lava olhos"], ["c64", "5.11", "Espaço restrito?"], ["c65", "5.12", "Layout inadequado?"], ["c66", "5.13", "Passagem ou piso escorregadio?"], ["c67", "5.14", "Piso com saliências, depressões ou buracos?"], ["c68", "5.15", "Piso molhado?"], ["c69", "5.16", "Piso com diferença de nível?"], ["c70", "5.17", "Armazenagem imprópria?"], ["c71", "5.18", "Falta de sinalização?"], ["c72", "5.19", "Degraus de escadas inadequados?"], ["c73", "5.20", "Condições Climáticas (chuva, névoa ou neblina, vento forte, relâmpago, etc...)?"]]}, {"n": "6", "t": "Documentos (evidências)", "q": [["c77", "6.1", "PT emitida apresenta desvios ou era necessária e não foi emitida?"], ["c78", "6.2", "AST / Procedimento apresenta desvios ou era necessário e não existente?"], ["c79", "6.3", "Check-lists com desvios ou inexistentes?"], ["c80", "6.4", "Plano de movimentação de carga com desvio ou necessário e inexistente?"], ["c81", "6.5", "Procedimento ou Instrução de elétrica (NR10) com desvio ou inexistente?"], ["c82", "6.6", "Outros check-list com desvios ou inexistentes?"], ["c83", "6.7", "Croquis ou desenhos com desvios ou inexistentes?"], ["c84", "6.8", "Inspeção em linhas de vida com desvios ou inexistentes"], ["c85", "6.9", "POP/FOP apresenta desvios ou inexistentes?"]]}];
+const CK_ENT=[{"n": "8", "t": "Sobre o trabalho no dia", "q": [["e17", "8.1", "Horas após o início da jornada de trabalho?", {"tipo": "texto"}], ["e18", "8.2", "Horário Normal ou Hora Extra?", {"op": ["Normal", "Hora extra"], "dv": ["Hora extra"]}], ["e19", "8.3", "Trabalho rotineiro ou novo?", {"op": ["Rotineiro", "Não rotineiro", "Novo"], "dv": ["Não rotineiro", "Novo"]}], ["e20", "8.4", "Trabalho não era conhecido, tinha dúvidas?"], ["e21", "8.5", "Ocorreu alguma mudança na rotina (etapas) deste trabalho no dia do evento?"]]}, {"n": "10.1", "t": "Pessoa · habilidade", "q": [["e32", "10.1.1", "O Colaborador não teve a qualificação necessária?"], ["e33", "10.1.2", "Treinamento do colaborador foi insuficiente?"], ["e34", "10.1.3", "Operação sem autorização ?"], ["e35", "10.1.4", "Remoção de dispositivos de segurança ou torná-los inoperantes?"], ["e36", "10.1.5", "Adotar uma posição inadequada para o trabalho?"], ["e37", "10.1.6", "Levantar objetos de forma inadequada?"], ["e38", "10.1.7", "Armazenar de maneira incorreta?"], ["e39", "10.1.8", "Realizar manutenção de equipamento em operação / energizado?"], ["e40", "10.1.9", "Alguém melhor preparado ou com experiência poderia evitar o ocorrido?"]]}, {"n": "10.2", "t": "Pessoa · aptidão", "q": [["e42", "10.2.1", "Algum fator contribuiu para reduzir o grau de aptidão física ou mental?"], ["e43", "10.2.2", "Stress ou tensão momentâneo?"], ["e44", "10.2.3", "Cansaço físico? (deslocamento, sono etc...)"], ["e45", "10.2.4", "Falta de atenção?"], ["e46", "10.2.5", "Cansaço mental? (concentração, interpretação etc...)"], ["e47", "10.2.6", "Sob influência de álcool ou drogas?"], ["e48", "10.2.7", "Preocupação com outros problemas?"], ["e49", "10.2.8", "Deficiência? (visão, tato, audição, sensibilidade etc...)"], ["e50", "10.2.9", "Medos e fobias?"], ["e51", "10.2.10", "Altura, peso, estatura, força, alcance, etc... Impróprios?"]]}, {"n": "10.3", "t": "Pessoa · motivação", "q": [["e53", "10.3.1", "O colaborador apresenta falta de motivação?"], ["e54", "10.3.2", "O colaborador apresenta insatisfação com o trabalho?"], ["e55", "10.3.3", "O colaborador tentou ganhar tempo?"], ["e56", "10.3.4", "O colaborador baseou seu comportamento no exemplo dos pares?"], ["e57", "10.3.5", "O colaborador baseou seu comportamento em experiência própria com resultado positivo?"], ["e58", "10.3.6", "O colaborador tentou fazer a coisa certa em benefício da empresa, porém de forma que não deveria?"], ["e59", "10.3.7", "Há incentivos inadequados quanto ao produzido, que conflitam o comportamento seguro?"]]}, {"n": "10.4", "t": "Pessoa · deslize", "q": [["e61", "10.4.1", "O colaborador não seguiu as práticas seguras da AST ou outra analise de risco?"], ["e62", "10.4.2", "O colaborador não obedeceu aos avisos ou placas?"], ["e63", "10.4.3", "O colaborador improvisou ou não usou EPI?"], ["e64", "10.4.4", "O colaborador não direcionou a atenção necessária no momento do ocorrido (brincadeira, distração etc...?"], ["e65", "10.4.5", "O colaborador improvisou ou usou o equipamento de forma incorreta?"], ["e66", "10.4.6", "O colaborador usou o equipamento defeituoso?"], ["e67", "10.4.7", "POP ou FOP não cumprido?"], ["e68", "10.4.8", "O colaborador removeu ou tornou inoperante um dispositivo de segurança?"]]}, {"n": "11", "t": "Gerenciamento", "q": [["e70", "11.1", "O colaborador baseou seu comportamento no exemplo ou na tolerância dos supervisores ou coordenadores?"], ["e71", "11.2", "Determinação de responsabilidades pouco clara ou conflitante?"], ["e72", "11.3", "Delegação insuficiente ou inadequada?"], ["e73", "11.4", "Orientação inexistente ou deficiente quanto ao comportamento seguro?"], ["e74", "11.5", "Planejamento de trabalho inexistente ou impróprio?"], ["e75", "11.6", "Instruções não fornecidas, inadequadas ou confusas?"], ["e76", "11.7", "A operação ou ação executada NÃO era autorizada?"], ["e77", "11.8", "Equipamento de trabalho ou EPI não fornecido?"], ["e78", "11.9", "Local de trabalho inadequado?"], ["e79", "11.10", "Falha na detecção de condições inseguras?"], ["e80", "11.11", "Treinamento do colaborador inadequado?"], ["e81", "11.12", "Ambiente de trabalho (estado de espírito, moral, euforia etc...) não apropriado?"], ["e82", "11.13", "Falta de manutenção no equipamento ou instalação?"]]}, {"n": "12", "t": "Medição e inspeção", "q": [["e84", "12.1", "Inspeção deficiente de recebimento e aceite?"], ["e85", "12.2", "Avaliação inadequada das condições operacionais?"]]}, {"n": "13", "t": "Recursos", "q": [["e87", "13.1", "Falta de recurso (material e humano) para a manutenção no equipamento ou instalação?"], ["e88", "13.2", "Falta de recurso que fez com que usasse equipamento ou material de qualidade inferior ao requerido?"]]}, {"n": "14", "t": "Método e procedimento", "q": [["e90", "14.1", "Os riscos do cenário e da atividade NÃO foram discutidos entre emitente e executante?"], ["e91", "14.2", "O método adotado como correto mostra uma falha?"], ["e92", "14.3", "A Ferramenta que estava sendo utilizada NÃO era a ferramenta adequada?"], ["e93", "14.4", "Como foi a liberação de trabalho? PT liberada incorretamente? Fora do local da atividade?"], ["e94", "14.5", "FOP/POP Inexistente ou incorreto?"], ["e95", "14.6", "A atividade ou operação estava sendo realizada sem uma PT ou apresentava falhas?"], ["e96", "14.7", "A atividade ou operação estava sendo realizada sem uma AST ou apresentava falhas?"], ["e97", "14.8", "Falha no processo de LOTO?"], ["e98", "14.9", "FOP/POP não entendido ou não divulgado?"], ["e99", "14.10", "A atividade ou operação estava sendo realizada sem outra análise de risco ou apresentava falhas?"]]}, {"n": "15", "t": "Materiais", "q": [["e101", "15.1", "Resistência mecânica inadequada?"], ["e102", "15.2", "Resistência térmica inadequada?"], ["e103", "15.3", "Material de qualidade inferior?"], ["e104", "15.4", "Ação retardante de chama inadequada?"]]}];
+const CK_OP=['Sim','Não','NA'];
+const ckOps=q=>(q[3]&&q[3].op)||CK_OP;
+const ckDv=q=>(q[3]&&q[3].dv)||['Sim'];
+const ckTxt=q=>q[3]&&q[3].tipo==='texto';
+let ckTab='cen',ckAberto={},ckObs={};
+function ckNorm(inv){inv.checklist=inv.checklist||{cen:{},ent:{}};inv.checklist.cen=inv.checklist.cen||{};inv.checklist.ent=inv.checklist.ent||{};return inv.checklist}
+function ckAns(inv,scope){const c=ckNorm(inv);if(scope==='cen')return c.cen;return c.ent[scope]=c.ent[scope]||{}}
+const ckGroups=scope=>scope==='cen'?CK_CEN:CK_ENT;
+function ckFonte(inv,scope,gn){if(scope==='cen')return gn==='6'?'Documento (AST/IT/FOP/checklist)':'Observação no local';const p=(inv.entrevistas||[]).find(x=>x.id===scope);return p?fontePapel(p.papel):'Entrevista – testemunha'}
+function ckSync(inv,scope,q,gn){const A=ckAns(inv,scope);const a=A[q[0]];if(!a)return;const desv=ckDv(q).includes(a.r)&&!ckTxt(q);const d=(a.d||'').trim();
+ let f=a.f&&inv.fatos.find(x=>x.id===a.f);
+ if(desv&&d){if(!f){f={id:uid(),texto:d,fonte:ckFonte(inv,scope,gn),ent:scope==='cen'?'':scope,fora:'',motivo:'',hipotese:false};inv.fatos.push(f);a.f=f.id}
+  else f.texto=d;f.chk={s:scope,k:q[0],c:q[1],q:q[2]};return f}
+ if(f&&!desv){const naArv=inv.arvore.nodes.some(n=>n.fatoId===f.id);if(naArv){delete f.chk;a.f=null;return 'arvore'}inv.fatos.splice(inv.fatos.indexOf(f),1);a.f=null;return 'removido'}
+ if(a.f&&!f)a.f=null}
+function ckSyncAll(inv){ckNorm(inv);const run=(scope,G)=>G.forEach(g=>g.q.forEach(q=>ckSync(inv,scope,q,g.n)));run('cen',CK_CEN);Object.keys(inv.checklist.ent).forEach(s=>{if((inv.entrevistas||[]).some(p=>p.id===s))run(s,CK_ENT)})}
+function ckConta(inv,scope){const A=ckAns(inv,scope);let tot=0,resp=0,dv=0,sem=0;ckGroups(scope).forEach(g=>g.q.forEach(q=>{tot++;const a=A[q[0]];if(a&&a.r){resp++;if(ckDv(q).includes(a.r)&&!ckTxt(q)){dv++;if(!(a.d||'').trim())sem++}}}));return {tot,resp,dv,sem}}
+
+(function(){const st=document.createElement('style');st.textContent=`
+.ck-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 16px;overflow-x:auto}
+.ck-tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 8px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.ck-tab.on{color:var(--text);border-bottom-color:var(--brand)}.ck-tab small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.ck-tab small b{color:var(--warn)}
+.ck-g{border-bottom:1px solid var(--line)}
+.ck-g>summary{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:13px;list-style:none}
+.ck-g>summary::-webkit-details-marker{display:none}
+.ck-g>summary:before{content:'›';display:inline-block;width:10px;color:var(--muted);transition:transform .15s}
+.ck-g[open]>summary:before{transform:rotate(90deg)}
+.ck-g>summary .pr{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.ck-g>summary .pr b{color:var(--warn)}
+.ck-g>summary .pr .ok{color:var(--ok);font-weight:600}
+.ck-q{display:grid;grid-template-columns:46px 1fr auto;gap:10px;padding:7px 16px 7px 26px;align-items:start;border-top:1px solid var(--line)}
+.ck-q.dv{background:var(--warn-bg)}
+.ck-q .cd{font-size:12px;color:var(--muted);padding-top:5px;font-variant-numeric:tabular-nums}
+.ck-q .tx{font-size:13px;padding-top:4px;line-height:1.4}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden;white-space:nowrap}
+.seg button{background:var(--surface);border:0;border-left:1px solid var(--line);padding:4px 11px;font:inherit;font-size:12px;cursor:pointer;color:var(--text)}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--brand);color:#fff;font-weight:600}
+.seg button.on.dv{background:var(--warn);color:#fff}
+.ck-desc{grid-column:2/-1;margin-top:2px}
+.ck-desc textarea{width:100%;min-height:40px}
+.ck-desc .lb{font-size:12px;font-weight:600;color:var(--warn);margin-bottom:3px;display:flex;gap:8px;align-items:center}
+.ck-desc .lb .ff{color:var(--ok);font-weight:700}
+.ck-obs{grid-column:2/-1;font-size:12px}.ck-obs input{width:100%;height:28px;font-size:12px}
+.ck-txt input{height:30px;width:200px}
+.ck-ent-vazia{padding:16px;font-size:13px;color:var(--muted)}
+`;document.head.appendChild(st)})();
+
+function ckHTML(){const ed=P.editar(S);ckNorm(S);const pes=S.entrevistas||[];if(ckTab!=='cen'&&!pes.some(p=>p.id===ckTab))ckTab='cen';
+ const tab=(id,nome)=>{const c=ckConta(S,id);return `<button class="ck-tab ${ckTab===id?'on':''}" data-cktab="${id}">${esc(nome)}<small>${c.resp}/${c.tot} respondidas${c.dv?` · <b>${c.dv} desvio${c.dv>1?'s':''}</b>`:''}</small></button>`};
+ const tabs=`<div class="ck-tabs">${tab('cen','Cenário e documentos')}${pes.map(p=>tab(p.id,'Entrevista · '+(p.nome||p.papel))).join('')}</div>`;
+ const A=ckAns(S,ckTab);const G=ckGroups(ckTab);
+ const grupos=G.map(g=>{let r=0,dv=0;g.q.forEach(q=>{const a=A[q[0]];if(a&&a.r){r++;if(ckDv(q).includes(a.r)&&!ckTxt(q))dv++}});
+  const key=ckTab+'|'+g.n;const aberto=ckAberto[key]!==undefined?ckAberto[key]:(r<g.q.length&&!G.slice(0,G.indexOf(g)).some(x=>x.q.some(q=>!(A[q[0]]&&A[q[0]].r))))||dv>0;
+  const linhas=g.q.map(q=>{const a=A[q[0]]||{};const k=q[0];const isDv=ckDv(q).includes(a.r)&&!ckTxt(q);
+   const at=`data-cks="${ckTab}" data-ckk="${k}" data-ckg="${g.n}"`;
+   let ctl;if(ckTxt(q))ctl=`<span class="ck-txt"><input type="text" ${at} data-ckval="1" value="${esc(a.r||'')}" ${ed?'':'disabled'} aria-label="${esc(q[2])}"></span>`;
+   else ctl=`<span class="seg" role="group" aria-label="${esc(q[2])}">${ckOps(q).map(o=>`<button ${at} data-ckr="${esc(o)}" class="${a.r===o?'on':''} ${ckDv(q).includes(o)?'dv':''}" ${ed?'':'disabled'}>${esc(o)}</button>`).join('')}</span>`;
+   const f=a.f&&S.fatos.findIndex(x=>x.id===a.f);
+   let extra='';
+   if(isDv)extra=`<div class="ck-desc"><div class="lb">Descreva o desvio — vira fato ${f>=0&&f!==false&&a.f?`<span class="ff">→ F${f+1}</span>`:''}</div><textarea class="inp" ${at} data-ckd="1" placeholder="O que foi observado? Onde, qual equipamento, qual documento…" ${ed?'':'disabled'}>${esc(a.d||'')}</textarea><div id="ckw-${ckTab}-${k}">${analiseHTML(analisarFato(a.d||''))}</div></div>`;
+   else if(a.r&&((a.d||'').trim()||ckObs[ckTab+k]))extra=`<div class="ck-obs"><input ${at} data-ckd="1" value="${esc(a.d||'')}" placeholder="Observação (não vira fato)" ${ed?'':'disabled'}></div>`;
+   else if(a.r&&ed&&!ckTxt(q))ctl+=` <button class="lnk" style="font-size:11px" data-ckobs="${ckTab+k}">obs.</button>`;
+   return `<div class="ck-q ${isDv?'dv':''}"><span class="cd">${esc(q[1])}</span><span class="tx">${esc(q[2])}</span><span>${ctl}</span>${extra}</div>`}).join('');
+  return `<details class="ck-g" data-ckgrp="${key}" ${aberto?'open':''}><summary>${esc(g.n)} · ${esc(g.t)}<span class="pr">${dv?`<b>${dv} desvio${dv>1?'s':''}</b>`:''}${r===g.q.length?'<span class="ok">✓ completo</span>':`${r}/${g.q.length}`}${ed&&r<g.q.length?`<button class="lnk" data-ckna="${g.n}">restante: ${ckTab==='cen'?'NA':'Não'}</button>`:''}</span></summary>${linhas}</details>`}).join('');
+ const vazio=ckTab!=='cen'&&!Object.keys(A).length?`<div class="ck-ent-vazia">Ninguém respondeu ainda. Faça as perguntas com a pessoa (de preferência no local) e marque <b>Sim</b> só quando houver desvio.</div>`:'';
+ return `<div class="section"><header><h3>Formulário de levantamento</h3><span class="hint">Mesmas perguntas do formulário em Excel · <b>Sim</b> = desvio: descreva, e a descrição vira fato para a árvore</span></header>${tabs}${vazio}${grupos}</div>`}
+
+const rFatosCk0=rFatos;
+rFatos=function(){ckSyncAll(S);const h=rFatosCk0();const i=h.indexOf('<div class="section"><header><h3>Fatos (');return i<0?h:h.slice(0,i)+ckHTML()+h.slice(i)};
+
+function ckQ(scope,k){for(const g of ckGroups(scope)){const q=g.q.find(x=>x[0]===k);if(q)return [q,g.n]}return [null,null]}
+function ckRerender(){const y=window.scrollY;render();window.scrollTo(0,y)}
+document.addEventListener('click',e=>{if(!S||VIEW!=='inv')return;
+ const t=e.target.closest('[data-cktab],[data-ckr],[data-ckna],[data-ckobs],[data-delfato]');if(!t)return;
+ if(t.dataset.delfato!==undefined){const f=S.fatos[+t.dataset.delfato];if(f&&f.chk){e.stopImmediatePropagation();e.preventDefault();toast(`Este fato vem do formulário (${f.chk.c}). Para tirar, mude a resposta lá.`,true)}return}
+ if(t.dataset.cktab){e.preventDefault();ckTab=t.dataset.cktab;ckRerender();return}
+ if(!P.editar(S))return;
+ if(t.dataset.ckobs){e.preventDefault();ckObs[t.dataset.ckobs]=1;ckRerender();return}
+ if(t.dataset.ckr!==undefined){e.preventDefault();e.stopImmediatePropagation();const s=t.dataset.cks,k=t.dataset.ckk;const A=ckAns(S,s);const a=A[k]=A[k]||{r:'',d:''};
+  a.r=a.r===t.dataset.ckr?'':t.dataset.ckr;const [q,gn]=ckQ(s,k);const res=ckSync(S,s,q,gn);
+  if(res==='arvore')toast('O fato desta resposta já está na árvore: ele foi mantido lá. Retire da árvore se não vale mais.',true);
+  DBX.save();ckRerender();if(ckDv(q).includes(a.r)){const ta=document.querySelector(`textarea[data-cks="${s}"][data-ckk="${k}"]`);if(ta&&!ta.value)ta.focus()}return}
+ if(t.dataset.ckna){e.preventDefault();e.stopPropagation();const A=ckAns(S,ckTab);const g=ckGroups(ckTab).find(x=>x.n===t.dataset.ckna);const v=ckTab==='cen'?'NA':'Não';
+  g.q.forEach(q=>{if(!(A[q[0]]&&A[q[0]].r)&&!ckTxt(q)){A[q[0]]={r:ckOps(q).includes(v)?v:ckOps(q).find(o=>!ckDv(q).includes(o)),d:''}}});DBX.save();ckRerender()}
+},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.ckgrp)ckAberto[d.dataset.ckgrp]=d.open},true);
+document.addEventListener('input',e=>{const el=e.target;if(!S||VIEW!=='inv'||!P.editar(S))return;
+ if(el.dataset.ckd||el.dataset.ckval){const s=el.dataset.cks,k=el.dataset.ckk;const A=ckAns(S,s);const a=A[k]=A[k]||{r:'',d:''};
+  if(el.dataset.ckval)a.r=el.value;else a.d=el.value;
+  const f=a.f&&S.fatos.find(x=>x.id===a.f);if(f)f.texto=el.value;
+  const w=document.getElementById(`ckw-${s}-${k}`);if(w)w.innerHTML=analiseHTML(analisarFato(el.value));DBX.save();return}
+ if(el.dataset.fq!==undefined){const f=S.fatos[+el.dataset.fq];if(f&&f.chk){const a=ckAns(S,f.chk.s)[f.chk.k];if(a)a.d=el.value}}});
+document.addEventListener('change',e=>{const el=e.target;if(!S||VIEW!=='inv'||!P.editar(S))return;
+ if(el.dataset.ckd&&el.tagName==='TEXTAREA'){const s=el.dataset.cks,k=el.dataset.ckk;const [q,gn]=ckQ(s,k);const antes=ckAns(S,s)[k]?.f;ckSync(S,s,q,gn);DBX.save();
+  const a=ckAns(S,s)[k];if(!antes&&a.f){const n=S.fatos.findIndex(x=>x.id===a.f)+1;toast(`F${n} criado a partir de ${q[1]}.`)}ckRerender()}});
+
+const validarCk0=validar;
+validar=function(inv){ckSyncAll(inv);const V=validarCk0(inv);
+ const ver=(scope,nome)=>{const c=ckConta(inv,scope);const A=ckAns(inv,scope);
+  ckGroups(scope).forEach(g=>g.q.forEach(q=>{const a=A[q[0]];if(a&&ckDv(q).includes(a.r)&&!ckTxt(q)&&!(a.d||'').trim())V[2].push({t:'e',m:`${nome}: ${q[1]} marcada como desvio sem descrição.`})}));
+  if(!c.resp)V[2].push({t:'a',m:`${nome}: formulário não preenchido.`});else if(c.resp<c.tot)V[2].push({t:'a',m:`${nome}: ${c.tot-c.resp} pergunta(s) sem resposta.`})};
+ ver('cen','Cenário e documentos');(inv.entrevistas||[]).forEach(p=>ver(p.id,'Entrevista de '+(p.nome||p.papel)));
+ return V};
+
+if(typeof DB!=='undefined'&&DB&&DB.investigacoes)DB.investigacoes.forEach(i=>{if(i.checklist){const o=S;S=i;try{ckSyncAll(i)}finally{S=o}}});
+/* =====================================================================
+   ETAPA 7 · CUSTOS — Calculadora de Custo de Incidentes/Acidentes dentro
+   da investigação. Mesma lógica da calculadora do GitHub (planilha oficial
+   "Custo de Incidentes_Acidentes"). A base de cargos e as taxas são lidas
+   da própria calculadora publicada; se não der, usa a cópia abaixo.
+   ===================================================================== */
+let CALC_CARGOS=[{"cargo": "Açougueiro", "hora": 14.4998}, {"cargo": "Advogado", "hora": 32.3416}, {"cargo": "Almoxarife", "hora": 10.1011}, {"cargo": "Analista", "hora": 20.2609}, {"cargo": "Aprendiz", "hora": 6.325}, {"cargo": "Assistente", "hora": 9.3315}, {"cargo": "Auxiliar", "hora": 7.6509}, {"cargo": "Borracheiro", "hora": 10.9637}, {"cargo": "Cald/Sold Automotivo", "hora": 14.7059}, {"cargo": "Caldeireiro Industrial", "hora": 18.4711}, {"cargo": "Comprador", "hora": 23.2051}, {"cargo": "Consultor", "hora": 43.1961}, {"cargo": "Controlador Trafego", "hora": 8.993}, {"cargo": "Coordenador", "hora": 40.3662}, {"cargo": "Copeira", "hora": 9.1025}, {"cargo": "Cozinheira", "hora": 11.968}, {"cargo": "Eletricista Automotivo", "hora": 13.3847}, {"cargo": "Eletricista Industrial", "hora": 17.4918}, {"cargo": "Engenheiro", "hora": 40.8053}, {"cargo": "Especialista", "hora": 44.3957}, {"cargo": "Faturista", "hora": 11.625}, {"cargo": "Fonoaudiologa", "hora": 16.0604}, {"cargo": "Frentista", "hora": 8.8245}, {"cargo": "Gerente", "hora": 138.5905}, {"cargo": "Instrumentista", "hora": 22.242}, {"cargo": "Instrutor Treinamento", "hora": 23.3876}, {"cargo": "Lider", "hora": 17.8837}, {"cargo": "Lubrificador Automotivo", "hora": 12.1702}, {"cargo": "Mecanico Automotiva Lider", "hora": 21.3654}, {"cargo": "Mecanico Automotivo", "hora": 14.6974}, {"cargo": "Mecanico Industrial", "hora": 17.6975}, {"cargo": "Medico do Trabalho", "hora": 99.8429}, {"cargo": "Meio oficial de Cozinha", "hora": 10.0364}, {"cargo": "Motorista", "hora": 10.6274}, {"cargo": "Motorista Administrativo", "hora": 11.6917}, {"cargo": "Operador Caldeira", "hora": 14.0238}, {"cargo": "Operador Empilhadeira", "hora": 9.9298}, {"cargo": "Operador Fabrica Adubo", "hora": 15.1656}, {"cargo": "Operador Gerador", "hora": 10.7021}, {"cargo": "Operador Industrial", "hora": 10.5673}, {"cargo": "Operador Logistica", "hora": 13.0025}, {"cargo": "Operador Maq. Agricolas", "hora": 10.3566}, {"cargo": "Operador Ponte Rolante", "hora": 10.318}, {"cargo": "Pedreiro", "hora": 14.1039}, {"cargo": "Secretaria Diretoria", "hora": 35.8873}, {"cargo": "Soldador Industrial II", "hora": 15.8117}, {"cargo": "Soldador Industrial III", "hora": 17.6195}, {"cargo": "Supervisor", "hora": 68.7574}, {"cargo": "Tecnico", "hora": 13.2718}, {"cargo": "Tecnico Seg. do Trabalho", "hora": 18.3186}, {"cargo": "Topografo", "hora": 18.4625}, {"cargo": "Torneiro Mecanico", "hora": 17.8472}, {"cargo": "Trabalhador Rural", "hora": 7.5167}, {"cargo": "Zelador", "hora": 7.5167}];
+let CALC_MULT={fatalidade:{base:'mes',fator:127},com_afastamento:{base:'hora',fator:57},sem_afastamento:{base:'hora',fator:57},incidente:{base:'hora',fator:8},ambiental:{base:'hora',fator:8}};
+let CALC_MES=5101.80;const CALC_AMB=320;
+const CALC_URL_PADRAO='https://tkichelewski-web.github.io/Calculadora-de-acidentes-incidentes/';
+const CALC_CLASSES=[['fatalidade','Fatalidade'],['com_afastamento','Acidente com afastamento'],['sem_afastamento','Acidente sem afastamento'],['incidente','Incidente / perda material'],['ambiental','Incidente ambiental']];
+const CALC_ITENS=[['transporte','Transporte (táxi, máquinas, transportadora)'],['assistencia','Assistência médica, social e psicológica'],['farmacia','Despesa farmacêutica'],['alimentacao','Alimentação no transporte para atendimento'],['hospedagem','Hospedagem, inclusive familiares'],['conserto','Conserto de máquinas e equipamentos'],['materiaisDanificados','Materiais danificados (matéria-prima)'],['maquinaParada','Máquina parada'],['paradaProducao','Parada da produção'],['seguradora','Seguradora'],['reabilitacao','Reabilitação do acidentado'],['recuperacao','Recuperação de solo, água, materiais e equipamentos'],['epi','Reposição de EPIs e uniformes'],['indenizacoes','Indenizações'],['passagens','Passagens aéreas'],['multas','Multas de órgãos governamentais'],['outros1','Outros custos'],['outros2','Outros custos (2)'],['legado','Valor calculado antes na calculadora separada']];
+/* lê a base da calculadora publicada (mesmo site no GitHub) */
+(async function(){if(!window.MODO_PROD)return;try{const u=(typeof DB!=='undefined'&&DB&&DB.config&&DB.config.calcUrl)||CALC_URL_PADRAO;const h=await fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():'');
+ const c=h.match(/const CARGOS\s*=\s*(\[[\s\S]*?\]);/);if(c){const L=JSON.parse(c[1]);if(L.length>10)CALC_CARGOS=L}
+ const m=h.match(/id="custoMes"[^>]*value="([\d.]+)"/);if(m)CALC_MES=+m[1];
+ const a=h.match(/ambDias'\)\s*\*\s*(\d+)/);}catch(e){}})();
+
+const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function cargoCalc(cargo){const c=nrm(cargo);if(!c)return '';const ct=c.split(' ');
+ if(/tecnico/.test(c)&&/seg/.test(c)&&/trab/.test(c))return 'Tecnico Seg. do Trabalho';
+ let best='',bs=0;CALC_CARGOS.forEach(x=>{const xt=nrm(x.cargo).split(' ').filter(t=>t.length>=3);if(!xt.length||!ct[0].startsWith(xt[0].slice(0,5)))return;
+  const s=xt.filter(t=>ct.some(w=>w.startsWith(t.slice(0,4)))).length/xt.length+(xt.length>1?0.01*xt.length:0);if(s>bs){bs=s;best=x.cargo}});return best}
+const horaCargo=c=>(CALC_CARGOS.find(x=>x.cargo===c)||{}).hora||0;
+function classeDe(cls){cls=cls||'';return /fatal/i.test(cls)?'fatalidade':/^ACA|com afast/i.test(cls)?'com_afastamento':/ambiental/i.test(cls)?'ambiental':/^ASA|acidente/i.test(cls)?'sem_afastamento':'incidente'}
+function calcInit(inv){const c=inv.custos=inv.custos||{total:'',pdf:'',obs:''};if(c.calc)return c.calc;
+ const leg=nv(String(c.total||'').replace(/\./g,''));c.calc={classe:'',cargo:'',horasPerdidas:'',qtdPessoas:'1',diasAfastado:'',pTotal:'',custoMes:'',ambDias:'',socorroP:'',socorroH:'',cmdP:'',cmdH:'',bhP:'',bhH:'',itens:leg?{legado:String(leg)}:{},maquinas:'',danos:'',
+  equipe:leg?[]:(inv.comite||[]).filter(m=>m.nome&&!/Envolvido/i.test(m.papel)).map(m=>({nome:m.nome,cargo:cargoCalc(m.cargo),horas:''}))};return c.calc}
+const nv=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?0:n};
+const brl=n=>(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function calcular(inv){const k=calcInit(inv);const o=inv.ocorrencia;
+ const classe=k.classe||classeDe(o.classificacao||o.tipo);const cargo=k.cargo||cargoCalc(inv.envolvido&&inv.envolvido.cargo);
+ const mes=nv(k.custoMes)||CALC_MES,dia=mes/30,hora=dia/8;const hc=horaCargo(cargo);
+ const acid=hc*nv(k.horasPerdidas)*(nv(k.qtdPessoas)||1);
+ const mult=CALC_MULT[classe];const pessoais=nv(k.pTotal)*(mult.base==='mes'?mes:hora)*mult.fator;
+ const I=k.itens||{};const it=x=>nv(I[x]);
+ const medicos=nv(k.ambDias)*CALC_AMB+(nv(k.cmdP)*nv(k.cmdH)+nv(k.bhP)*nv(k.bhH)+nv(k.socorroP)*nv(k.socorroH))*hora+it('transporte')+it('assistencia')+it('farmacia');
+ const diaAf=(hc||hora)*8;const afast=nv(k.diasAfastado)*diaAf;
+ const outros=CALC_ITENS.slice(3).reduce((s,[x])=>s+it(x),0);
+ const equipe=(k.equipe||[]).reduce((s,p)=>s+horaCargo(p.cargo)*nv(p.horas),0);
+ const demais=afast+outros+equipe;const total=acid+pessoais+medicos+demais;
+ return {classe,cargo,hc,hora,mes,diaAf,acid,pessoais,medicos,afast,outros,equipe,demais,total}}
+function syncTotal(inv){const r=calcular(inv);inv.custos.total=r.total?r.total.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';return r}
+
+(function(){const st=document.createElement('style');st.textContent=`
+.cx-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cx-total .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.cx-total .v{font-size:28px;font-weight:700;color:var(--brand-txt,var(--brand));font-variant-numeric:tabular-nums;line-height:1.15}
+.cx-total .b{font-size:12px;color:var(--muted);margin-top:2px}
+.cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px}
+.cx-card{border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.cx-card h4{display:flex;justify-content:space-between;margin:0;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.cx-card h4 span{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.cx-card .c{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.cx-row{display:grid;grid-template-columns:1fr 168px;gap:8px;align-items:center;font-size:13px}
+.cx-row.x2{grid-template-columns:1fr 70px 70px}
+.cx-row input,.cx-row select{height:30px;text-align:right}
+.cx-row select{text-align:left}
+.cx-row .del{display:flex;gap:4px;align-items:center;min-width:0}.cx-row .del input{flex:1;min-width:0;width:100%}
+.cx-wide{grid-column:1/-1}
+.cx-eq{width:100%;border-collapse:collapse;font-size:13px}.cx-eq td,.cx-eq th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.cx-eq th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.cx-eq input,.cx-eq select{height:28px;width:100%}.cx-eq .n{text-align:right;font-variant-numeric:tabular-nums}
+.cx-hint{font-size:12px;color:var(--muted)}
+@media(max-width:900px){.cx-grid{grid-template-columns:1fr}}
+`;document.head.appendChild(st)})();
+
+const rCustos0=rCustos;
+rCustos=function(){const k=calcInit(S);const r=calcular(S);const ed=P.editar(S);const dis=ed?'':'disabled';const b=p=>`data-bind="custos.calc.${p}" data-cx="1"`;
+ const inp=(p,ph)=>`<input type="number" min="0" step="any" ${b(p)} value="${esc(k[p]??'')}" placeholder="${ph||'0'}" ${dis}>`;
+ const usados=Object.keys(k.itens||{});
+ const itens=usados.map(x=>{const l=(CALC_ITENS.find(i=>i[0]===x)||[x,x])[1];return `<div class="cx-row"><span>${esc(l)}</span><div class="del"><input type="number" min="0" step="0.01" ${b('itens.'+x)} value="${esc(k.itens[x]??'')}" placeholder="R$" ${dis}>${ed?`<button class="x" data-cxdel="${x}" title="Remover">✕</button>`:''}</div></div>`}).join('');
+ const livres=CALC_ITENS.filter(i=>!usados.includes(i[0]));
+ const cargoOpts=sel=>`<option value="">— cargo —</option>`+CALC_CARGOS.map(c=>`<option ${c.cargo===sel?'selected':''}>${esc(c.cargo)}</option>`).join('');
+ const eq=(k.equipe||[]).map((p,i)=>`<tr><td><input ${b(`equipe.${i}.nome`)} value="${esc(p.nome)}" ${dis} aria-label="Nome"></td><td><select ${b(`equipe.${i}.cargo`)} data-re="1" ${dis}>${cargoOpts(p.cargo)}</select></td><td style="width:70px"><input type="number" min="0" step="any" ${b(`equipe.${i}.horas`)} value="${esc(p.horas)}" ${dis} aria-label="Horas"></td><td class="n" style="width:100px" id="cxe-${i}">${brl(horaCargo(p.cargo)*nv(p.horas))}</td><td style="width:28px">${ed?`<button class="x" data-cxeq="${i}" title="Remover">✕</button>`:''}</td></tr>`).join('');
+ const envCargo=S.envolvido&&S.envolvido.cargo;
+ const html=`<div class="section"><header><h3>Custo da ocorrência</h3><span class="hint">Mesma lógica da Calculadora de Custo de Incidentes/Acidentes · preencha só o que teve custo</span><span class="right"><button class="btn sm" data-act="cxPdf">Baixar relatório de custos</button></span></header>
+  <div class="cx-top"><div class="cx-total"><div class="l">Custo total</div><div class="v" id="cxTot">${brl(r.total)}</div><div class="b" id="cxBrk">${cxBrk(r)}</div></div>
+   <div class="form" style="display:flex;gap:10px;flex-wrap:wrap;padding:0">
+    <div class="f"><label class="l">Classificação para o cálculo</label><select ${b('classe')} data-re="1" ${dis}>${CALC_CLASSES.map(([v,t])=>`<option value="${v}" ${v===r.classe?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="f"><label class="l">Cargo do acidentado ${envCargo?`<span class="muted">(${esc(envCargo)})</span>`:''}</label><select ${b('cargo')} data-re="1" ${dis}>${cargoOpts(r.cargo)}</select></div></div></div>
+  <div class="cx-grid">
+   <div class="cx-card"><h4>Acidentado <span id="cxs-acid">${brl(r.acid+r.afast)}</span></h4><div class="c">
+    <div class="cx-row"><span>Horas perdidas no dia</span>${inp('horasPerdidas')}</div>
+    <div class="cx-row"><span>Dias afastado <span class="cx-hint">(${brl(r.diaAf)}/dia)</span></span>${inp('diasAfastado')}</div>
+    <div class="cx-row"><span>Pessoas na mesma situação</span>${inp('qtdPessoas','1')}</div></div></div>
+   <div class="cx-card"><h4>Atendimento <span id="cxs-med">${brl(r.medicos-(nv(k.itens?.transporte)+nv(k.itens?.assistencia)+nv(k.itens?.farmacia)))}</span></h4><div class="c">
+    <div class="cx-row"><span>Ambulância (R$ ${CALC_AMB}/dia) · dias</span>${inp('ambDias')}</div>
+    <div class="cx-row x2"><span>Socorro no local · pessoas × horas</span>${inp('socorroP')}${inp('socorroH')}</div>
+    <div class="cx-row x2"><span>Acompanhamento/transferência (CMD) · pessoas × horas</span>${inp('cmdP')}${inp('cmdH')}</div>
+    <div class="cx-row x2"><span>Transferência externa · pessoas × horas</span>${inp('bhP')}${inp('bhH')}</div></div></div>
+   <div class="cx-card"><h4>Pessoas mobilizadas <span id="cxs-pes">${brl(r.pessoais)}</span></h4><div class="c">
+    <div class="cx-row"><span>Nº de pessoas (apoio, resposta)</span>${inp('pTotal')}</div>
+    <div class="cx-hint">Taxa padronizada: ${brl(r.mes)}/mês · ${brl(r.hora)}/hora × ${CALC_MULT[r.classe].fator}${CALC_MULT[r.classe].base==='mes'?' meses':' horas'} por pessoa.</div></div></div>
+   <div class="cx-card"><h4>Outros custos (R$) <span id="cxs-out">${brl(r.outros+nv(k.itens?.transporte)+nv(k.itens?.assistencia)+nv(k.itens?.farmacia))}</span></h4><div class="c">
+    ${itens||'<span class="cx-hint">Nenhum. Adicione só o que teve custo.</span>'}
+    ${ed&&livres.length?`<select data-cxadd="1" aria-label="Adicionar custo"><option value="">+ Adicionar custo…</option>${livres.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`:''}</div></div>
+   <div class="cx-card cx-wide"><h4>Equipe da investigação <span id="cxs-eq">${brl(r.equipe)}</span></h4><div class="c">
+    <table class="cx-eq"><thead><tr><th>Nome</th><th>Cargo (base de salários)</th><th>Horas</th><th class="n">Custo</th><th></th></tr></thead><tbody>${eq||'<tr><td colspan="5" class="cx-hint">Ninguém.</td></tr>'}</tbody></table>
+    ${ed?`<div style="display:flex;gap:8px"><button class="btn sm" data-act="cxEqAdd">+ Pessoa</button><button class="btn sm ghost" data-act="cxEqComite">Puxar do comitê</button></div>`:''}</div></div>
+   <div class="cx-card cx-wide"><h4>Danos materiais / ambientais</h4><div class="c form" style="padding:10px 12px">
+    <div class="f c12"><label class="l">Máquinas e equipamentos envolvidos</label><input type="text" data-bind="custos.calc.maquinas" value="${esc(k.maquinas)}" ${dis}></div>
+    <div class="f c12"><label class="l">Descrição dos danos</label><textarea class="inp" rows="2" data-bind="custos.calc.danos" ${dis}>${esc(k.danos)}</textarea></div>
+    <div class="f c12"><label class="l">Observação</label><input type="text" data-bind="custos.obs" value="${esc(S.custos.obs||'')}" ${dis}></div></div></div>
+  </div></div>`;
+ const o=rCustos0();return html+o.slice(o.indexOf('<div class="section"><header><h3>Lições aprendidas'))};
+function cxBrk(r){return `Acidentado ${brl(r.acid+r.afast)} · Atendimento ${brl(r.medicos)} · Mobilizados ${brl(r.pessoais)} · Outros ${brl(r.outros)} · Investigação ${brl(r.equipe)}`}
+
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset.cx||!S)return;setTimeout(()=>{const r=syncTotal(S);DBX.save();const k=S.custos.calc;
+ const set=(id,v)=>{const x=document.getElementById(id);if(x)x.textContent=v};set('cxTot',brl(r.total));set('cxBrk',cxBrk(r));set('cxs-acid',brl(r.acid+r.afast));set('cxs-pes',brl(r.pessoais));set('cxs-eq',brl(r.equipe));
+ const ti=nv(k.itens?.transporte)+nv(k.itens?.assistencia)+nv(k.itens?.farmacia);set('cxs-med',brl(r.medicos-ti));set('cxs-out',brl(r.outros+ti));
+ (k.equipe||[]).forEach((p,i)=>set('cxe-'+i,brl(horaCargo(p.cargo)*nv(p.horas))))},0)});
+document.addEventListener('change',e=>{const el=e.target;if(!S||!P.editar(S))return;
+ if(el.dataset.cxadd&&el.value){const k=calcInit(S);k.itens=k.itens||{};k.itens[el.value]='';DBX.save();const y=window.scrollY;render();window.scrollTo(0,y);document.querySelector(`[data-bind="custos.calc.itens.${el.value}"]`)?.focus();return}
+ if(el.dataset.cx){setTimeout(()=>{syncTotal(S);DBX.save()},0)}});
+document.addEventListener('click',e=>{if(!S||VIEW!=='inv')return;const t=e.target.closest('[data-cxdel],[data-cxeq],[data-act="cxEqAdd"],[data-act="cxEqComite"],[data-act="cxPdf"]');if(!t)return;
+ const k=calcInit(S);const re=()=>{syncTotal(S);DBX.save();const y=window.scrollY;render();window.scrollTo(0,y)};
+ if(t.dataset.act==='cxPdf'){e.stopImmediatePropagation();cxRelatorio();return}
+ if(!P.editar(S))return;e.stopImmediatePropagation();
+ if(t.dataset.cxdel){delete k.itens[t.dataset.cxdel];re()}
+ else if(t.dataset.cxeq!==undefined){k.equipe.splice(+t.dataset.cxeq,1);re()}
+ else if(t.dataset.act==='cxEqAdd'){k.equipe.push({nome:'',cargo:'',horas:''});re()}
+ else if(t.dataset.act==='cxEqComite'){const tem=new Set(k.equipe.map(p=>nrm(p.nome)));(S.comite||[]).filter(m=>m.nome&&!/Envolvido/i.test(m.papel)&&!tem.has(nrm(m.nome))).forEach(m=>k.equipe.push({nome:m.nome,cargo:cargoCalc(m.cargo),horas:''}));re()}},true);
+
+function cxRelatorio(){const r=calcular(S),k=S.custos.calc,o=S.ocorrencia;const cl=(CALC_CLASSES.find(c=>c[0]===r.classe)||[])[1];
+ const L=[];const add=(a,b)=>{if(b)L.push([a,b])};
+ add(`Mão de obra do acidentado (${r.cargo||'—'} × ${nv(k.horasPerdidas)} h)`,r.acid);add(`Dias afastado (${nv(k.diasAfastado)} × ${brl(r.diaAf)})`,r.afast);
+ add(`Pessoas mobilizadas (${nv(k.pTotal)})`,r.pessoais);add(`Ambulância (${nv(k.ambDias)} dia(s))`,nv(k.ambDias)*CALC_AMB);
+ add('Socorro no local',nv(k.socorroP)*nv(k.socorroH)*r.hora);add('Acompanhamento/transferência (CMD)',nv(k.cmdP)*nv(k.cmdH)*r.hora);add('Transferência externa',nv(k.bhP)*nv(k.bhH)*r.hora);
+ Object.keys(k.itens||{}).forEach(x=>add((CALC_ITENS.find(i=>i[0]===x)||[x,x])[1],nv(k.itens[x])));
+ (k.equipe||[]).forEach(p=>add(`Investigação: ${p.nome||'—'} (${p.cargo||'—'}, ${nv(p.horas)} h)`,horaCargo(p.cargo)*nv(p.horas)));
+ const h=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Custo ${esc(S.id)}</title><style>body{font-family:'Open Sans',Arial,sans-serif;color:#28302c;margin:32px;font-size:13px}h1{background:#07583C;color:#fff;margin:-32px -32px 0;padding:22px 32px 14px;font-size:19px;border-bottom:4px solid #B3DD64}p.s{color:#6e7872}table{width:100%;border-collapse:collapse;margin-top:14px}td,th{border:1px solid #dee8d2;padding:6px 8px;text-align:left}th{background:#07583C;color:#fff}td.n{text-align:right;white-space:nowrap}tr.t td{font-weight:700;font-size:15px;background:#f4f9ee}</style></head><body>
+ <h1>Relatório de Custo de Incidente/Acidente</h1><p class="s">${esc(S.id)} · Usina ${esc(o.unidade)} · ${esc(brDate(o.data))} ${esc(o.hora||'')} · ${esc(cl)}<br>${esc(o.titulo||'')}<br>Local: ${esc(o.local||'—')} · Setor: ${esc(o.setor||'—')}</p>
+ <table><tr><th>Item</th><th style="text-align:right">Custo</th></tr>${L.map(([a,b])=>`<tr><td>${esc(a)}</td><td class="n">${brl(b)}</td></tr>`).join('')}<tr class="t"><td>Custo total</td><td class="n">${brl(r.total)}</td></tr></table>
+ ${k.maquinas||k.danos?`<table><tr><th>Danos materiais / ambientais</th></tr><tr><td><b>Equipamentos:</b> ${esc(k.maquinas||'—')}<br><b>Danos:</b> ${esc(k.danos||'—')}</td></tr></table>`:''}
+ <p class="s">Taxa padronizada ${brl(r.mes)}/mês · base de salários da Calculadora de Custo de Incidentes/Acidentes · gerado em ${new Date().toLocaleString('pt-BR')}</p><script>onload=()=>print()<\/script></body></html>`;
+ const w=window.open('','_blank');if(w){w.document.write(h);w.document.close()}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=`Custo_${S.id}.html`;a.click()}}
+
+const validarC0=validar;
+validar=function(inv){const V=validarC0(inv);const i=V[6].findIndex(x=>/Informe o custo total/.test(x.m));if(i>=0)V[6][i].m='Preencha o custo da ocorrência (pelo menos um item).';return V};
 
 /* ===================== VERSÃO DE PRODUÇÃO (Supabase + login do Portal) =====================
    Só entra no app.js de produção (montar_app_producao.bat). O protótipo não usa este arquivo. */
