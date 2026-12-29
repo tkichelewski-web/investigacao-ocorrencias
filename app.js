@@ -1718,7 +1718,7 @@ const PROD=(()=>{
   try{
    const desde=addDays(today(),-90);
    const {data:{session:sess}}=await sb.auth.getSession();
-   const r=await fetch(COM_URL+'?acao=comunicados&token='+encodeURIComponent(sess?sess.access_token:'')+'&desde='+desde);const j=await r.json();if(j.erro)throw new Error(j.erro);
+   const r=await fetch(COM_URL,{method:'POST',body:JSON.stringify({acao:'comunicados',token:sess?sess.access_token:'',desde})});const j=await r.json();if(j.erro)throw new Error(j.erro);
    COMUNICADOS=(j.comunicados||[]).map(c=>{const tipo=/incid/i.test(cc(c,['Tipo']))?'Incidente':'Acidente';
     return {id:String(cc(c,['Código'])),tipo,unidade:sigla(cc(c,['Unidade'])),setor:String(cc(c,['Setor','Supervisão'])||cc(c,['Gerência','Gerencia'])||''),
      local:[cc(c,['Item','Local / Frente','Local']),cc(c,['Complemento do local'])].filter(Boolean).join(' › '),data:String(cc(c,['Data'])).slice(0,10),
